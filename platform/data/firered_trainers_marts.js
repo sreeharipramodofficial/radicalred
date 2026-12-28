@@ -217,11 +217,11 @@ window.FIRERED_TRAINERS = [
     category: "Elite Four",
     x: 11, y: 18,
     party: [
-      { num: 87, level: 52, heldItem: "None", shiny: false },
-      { num: 91, level: 51, heldItem: "None", shiny: false },
-      { num: 80, level: 52, heldItem: "None", shiny: false },
-      { num: 124, level: 54, heldItem: "None", shiny: false },
-      { num: 131, level: 54, heldItem: "Sitrus Berry", shiny: false }
+      { num: 87, level: 84, ability: "Ice Body", heldItem: "Assault Vest", shiny: false, moves: ["Ice Beam", "Surf", "Fake Out", "Icy Wind"] },
+      { num: 91, level: 84, ability: "Skill Link", heldItem: "Focus Sash", shiny: false, moves: ["Shell Smash", "Icicle Spear", "Rock Blast", "Liquidation"] },
+      { num: 80, level: 84, ability: "Regenerator", heldItem: "Leftovers", shiny: false, moves: ["Scald", "Psychic", "Slack Off", "Ice Beam"] },
+      { num: 124, level: 85, ability: "Dry Skin", heldItem: "Life Orb", shiny: false, moves: ["Ice Beam", "Psychic", "Focus Blast", "Lovely Kiss"] },
+      { num: 131, level: 85, ability: "Water Absorb", heldItem: "Sitrus Berry", shiny: false, moves: ["Freeze-Dry", "Hydro Pump", "Thunderbolt", "Ice Shard"] }
     ]
   },
   {
@@ -232,11 +232,11 @@ window.FIRERED_TRAINERS = [
     category: "Elite Four",
     x: 13, y: 16,
     party: [
-      { num: 95, level: 51, heldItem: "None", shiny: false },
-      { num: 107, level: 53, heldItem: "None", shiny: false },
-      { num: 106, level: 53, heldItem: "None", shiny: false },
-      { num: 95, level: 54, heldItem: "None", shiny: false },
-      { num: 68, level: 56, heldItem: "Sitrus Berry", shiny: false }
+      { num: 95, level: 84, ability: "Sturdy", heldItem: "Focus Sash", shiny: false, moves: ["Stealth Rock", "Earthquake", "Rock Blast", "Explosion"] },
+      { num: 107, level: 84, ability: "Iron Fist", heldItem: "Assault Vest", shiny: false, moves: ["Drain Punch", "Ice Punch", "Thunder Punch", "Mach Punch"] },
+      { num: 106, level: 84, ability: "Unburden", heldItem: "Focus Sash", shiny: false, moves: ["Close Combat", "Knock Off", "Blaze Kick", "Fake Out"] },
+      { num: 448, level: 85, ability: "Adaptability", heldItem: "Lucarionite", shiny: false, moves: ["Close Combat", "Bullet Punch", "Meteor Mash", "Swords Dance"] },
+      { num: 68, level: 85, ability: "No Guard", heldItem: "Sitrus Berry", shiny: false, moves: ["Dynamic Punch", "Stone Edge", "Bullet Punch", "Knock Off"] }
     ]
   },
   {
@@ -247,11 +247,11 @@ window.FIRERED_TRAINERS = [
     category: "Elite Four",
     x: 15, y: 18,
     party: [
-      { num: 94, level: 54, heldItem: "None", shiny: false },
-      { num: 42, level: 54, heldItem: "None", shiny: false },
-      { num: 93, level: 53, heldItem: "None", shiny: false },
-      { num: 24, level: 56, heldItem: "None", shiny: false },
-      { num: 94, level: 58, heldItem: "Sitrus Berry", shiny: false }
+      { num: 94, level: 84, ability: "Shadow Tag", heldItem: "Gengarite", shiny: false, moves: ["Shadow Ball", "Sludge Wave", "Focus Blast", "Nasty Plot"] },
+      { num: 42, level: 84, ability: "Infiltrator", heldItem: "Choice Band", shiny: false, moves: ["Brave Bird", "Cross Poison", "U-turn", "Crunch"] },
+      { num: 93, level: 84, ability: "Levitate", heldItem: "Focus Sash", shiny: false, moves: ["Shadow Ball", "Sludge Bomb", "Destiny Bond", "Thunderbolt"] },
+      { num: 24, level: 85, ability: "Intimidate", heldItem: "Life Orb", shiny: false, moves: ["Gunk Shot", "Earthquake", "Sucker Punch", "Coil"] },
+      { num: 887, level: 85, ability: "Infiltrator", heldItem: "Choice Specs", shiny: false, moves: ["Shadow Ball", "Draco Meteor", "Flamethrower", "Thunderbolt"] }
     ]
   },
   {
@@ -262,11 +262,11 @@ window.FIRERED_TRAINERS = [
     category: "Elite Four",
     x: 11, y: 15,
     party: [
-      { num: 130, level: 56, heldItem: "None", shiny: false },
-      { num: 148, level: 54, heldItem: "None", shiny: false },
-      { num: 148, level: 54, heldItem: "None", shiny: false },
-      { num: 142, level: 58, heldItem: "None", shiny: false },
-      { num: 149, level: 60, heldItem: "Sitrus Berry", shiny: false }
+      { num: 130, level: 84, ability: "Intimidate", heldItem: "Life Orb", shiny: false, moves: ["Waterfall", "Dragon Dance", "Bounce", "Crunch"] },
+      { num: 445, level: 84, ability: "Rough Skin", heldItem: "Focus Sash", shiny: false, moves: ["Earthquake", "Scale Shot", "Fire Fang", "Swords Dance"] },
+      { num: 373, level: 85, ability: "Aerilate", heldItem: "Salamencite", shiny: false, moves: ["Double-Edge", "Dragon Claw", "Earthquake", "Dragon Dance"] },
+      { num: 142, level: 85, ability: "Rock Head", heldItem: "Focus Sash", shiny: false, moves: ["Stone Edge", "Dual Wingbeat", "Earthquake", "Stealth Rock"] },
+      { num: 149, level: 85, ability: "Multiscale", heldItem: "Weakness Policy", shiny: false, moves: ["Outrage", "Extreme Speed", "Dual Wingbeat", "Dragon Dance"] }
     ]
   },
   {
@@ -277,12 +277,12 @@ window.FIRERED_TRAINERS = [
     category: "Elite Four",
     x: 13, y: 13,
     party: [
-      { num: 18, level: 59, heldItem: "None", shiny: false },
-      { num: 65, level: 57, heldItem: "None", shiny: false },
-      { num: 112, level: 59, heldItem: "None", shiny: false },
-      { num: 59, level: 59, heldItem: "None", shiny: false },
-      { num: 103, level: 61, heldItem: "None", shiny: false },
-      { num: 9, level: 63, heldItem: "Sitrus Berry", shiny: false }
+      { num: 18, level: 85, ability: "No Guard", heldItem: "Pidgeotite", shiny: false, moves: ["Hurricane", "Heat Wave", "U-turn", "Roost"] },
+      { num: 65, level: 85, ability: "Magic Guard", heldItem: "Focus Sash", shiny: false, moves: ["Psychic", "Focus Blast", "Shadow Ball", "Dazzling Gleam"] },
+      { num: 464, level: 85, ability: "Solid Rock", heldItem: "Assault Vest", shiny: false, moves: ["Earthquake", "Rock Wrecker", "Ice Punch", "Megahorn"] },
+      { num: 59, level: 85, ability: "Intimidate", heldItem: "Life Orb", shiny: false, moves: ["Flare Blitz", "Extreme Speed", "Wild Charge", "Close Combat"] },
+      { num: 103, level: 85, ability: "Harvest", heldItem: "Sitrus Berry", shiny: false, moves: ["Giga Drain", "Psychic", "Sleep Powder", "Leech Seed"] },
+      { num: 9, level: 85, ability: "Mega Launcher", heldItem: "Blastoisinite", shiny: false, moves: ["Shell Smash", "Water Pulse", "Aura Sphere", "Dark Pulse"] }
     ]
   },
   {

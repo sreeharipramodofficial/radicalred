@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'radical_red_config_v3';
+  const STORAGE_KEY = 'radical_red_config_v4';
   const COLLAB_NAME_KEY = 'firered_origins_collab_name';
   const POKEMON_LIST = window.POKEMON_1025 || [];
   const POKEMON_BY_NUM = new Map();
@@ -105,6 +105,16 @@
     };
   }
 
+  function getDefaultMovesForMon(monKeyOrNum, level = 50) {
+    const ls = (window.DEFAULT_LEARNSETS || {})[String(monKeyOrNum)] || [];
+    const eligible = ls.filter(m => m.level <= level).map(m => m.move);
+    const chosen = [];
+    for (let i = eligible.length - 1; i >= 0 && chosen.length < 4; i--) {
+      if (!chosen.includes(eligible[i])) chosen.unshift(eligible[i]);
+    }
+    return chosen.length ? chosen : ['Tackle', 'Growl'];
+  }
+
   function normalizeAndHydrateState(parsed) {
     const def = buildDefaultState();
     if (!parsed || typeof parsed !== 'object') return def;
@@ -150,7 +160,7 @@
           y: t.y ?? defT?.y ?? 50,
           party: (t.party || []).map(m => ({
             ...m,
-            moves: Array.isArray(m.moves) ? m.moves : []
+            moves: (Array.isArray(m.moves) && m.moves.length) ? m.moves : getDefaultMovesForMon(m.num, m.level)
           }))
         };
       });
@@ -1461,7 +1471,7 @@
             if (tr.party.length >= 6) {
               showToast('Trainer already has 6 Pokémon!');
             } else {
-              tr.party.push({ num: k, level: 20, heldItem: 'None', shiny: false });
+              tr.party.push({ num: k, level: 20, heldItem: 'None', shiny: false, moves: getDefaultMovesForMon(k, 20) });
               saveState();
               renderTrainersSidebar();
               renderTrainerEditor();
@@ -1473,6 +1483,7 @@
           const tr = state.trainers.find(t => t.id === pickerMode.trainerId);
           if (tr && tr.party[pickerMode.index]) {
             tr.party[pickerMode.index].num = k;
+            tr.party[pickerMode.index].moves = getDefaultMovesForMon(k, tr.party[pickerMode.index].level);
             saveState();
             renderTrainerEditor();
             showToast(`Updated ${tr.name}'s slot #${pickerMode.index + 1} to ${p.name}`);
@@ -1501,7 +1512,7 @@
     'Weakness Policy', 'Flame Orb', 'Toxic Orb', 'Loaded Dice', 'Red Card',
     'Smooth Rock', 'Quick Claw', 'Scope Lens',
     'Kangaskhanite', 'Garchompite', 'Lucarionite', 'Mawilite', 'Charizardite X', 'Charizardite Y',
-    'Gengarite', 'Salamencite', 'Metagrossite', 'Tyranitarite', 'Raichunite X', 'Raichunite Y'
+    'Pidgeotite', 'Blastoisinite', 'Venusaurite', 'Gengarite', 'Salamencite', 'Metagrossite', 'Tyranitarite', 'Raichunite X', 'Raichunite Y'
   ];
 
   function renderTrainersSidebar() {
@@ -2239,7 +2250,7 @@
 
   // ==================== INTERACTIVE WORLD MAP (TRAINERS & ITEMS) ====================
   let mapMode = 'select'; // 'select' | 'place-trainer' | 'place-item'
-  let mapPan = { x: 40, y: -60, scale: 1.2 };
+  let mapPan = { x: 40, y: 0, scale: 1 };
   let selectedMapPin = null; // { kind: 'trainer' | 'item', id: string }
 
   function applyWorldMapTransform() {

@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "routes": [
+    { "src": "/", "dest": "/platform/index.html" },
+    { "src": "/(.*)", "dest": "/platform/$1" }
+  ]
+}
