@@ -1,0 +1,7 @@
+*.gba
+*.zip
+.git
+__pycache__
+platform/shared_project.json
+platform/update_data.py
+platform/update_learnsets.py

@@ -4,3 +4,5 @@ platform/shared_project.json
 platform/update_data.py
 platform/update_learnsets.py
 __pycache__/
+
+.vercel

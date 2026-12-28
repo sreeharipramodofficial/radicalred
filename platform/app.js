@@ -265,8 +265,12 @@
       });
       if (res.ok) {
         const data = await res.json();
-        localSyncVersion = data.version || localSyncVersion;
         const el = document.getElementById('syncStatusText');
+        if (data.cloudEnabled === false) {
+          if (el) el.textContent = 'Local save only (connect Redis on Vercel for cloud sync)';
+          return;
+        }
+        localSyncVersion = data.version || localSyncVersion;
         if (el) el.textContent = `Auto-saved & synced (v${localSyncVersion})`;
       }
     } catch (_) {
@@ -2635,6 +2639,12 @@
       if (!res.ok) return;
       const data = await res.json();
       renderCollabMeta(data);
+
+      if (data.cloudEnabled === false) {
+        const el = document.getElementById('syncStatusText');
+        if (el) el.textContent = 'Local save only (connect Redis on Vercel for cloud sync)';
+        return;
+      }
 
       if (isInit && !data.state) {
         // Seed shared project with our initial state
