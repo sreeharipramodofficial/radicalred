@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokémon Radical Red — Game Designer Platform</title>
+  <link rel="stylesheet" href="styles.css?v=rr5" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="pokeball-logo" aria-hidden="true"></div>
+        <div>
+          <h1>Pokémon Radical Red</h1>
+          <p class="subtitle">Game Designer Platform • 1,083 Pokémon (incl. Hisui) • 94 Megas • 951 Moves</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="toggle-group" title="Switch between Gen 5 Pixel Art and 3D Animated Showdown Sprites">
+          <button id="btnSpriteGen5" class="seg-btn active" data-style="gen5">2D Pixel</button>
+          <button id="btnSpriteAni" class="seg-btn" data-style="ani">3D Animated</button>
+        </div>
+
+        <button id="btnGlobalShiny" class="btn btn-shiny" title="Preview all sprites in Shiny form">
+          ✨ Shiny Preview: <span id="globalShinyLabel">OFF</span>
+        </button>
+
+        <button id="btnOpenCollab" class="btn btn-secondary" title="Collaborate live with teammates">
+          🤝 Collab <span class="badge" id="collabOnlineBadge">1</span>
+        </button>
+
+        <div class="divider"></div>
+
+        <button id="btnExport" class="btn btn-primary">⬇ Export JSON</button>
+        <label class="btn btn-secondary" for="importFileInput">⬆ Import JSON</label>
+        <input id="importFileInput" type="file" accept=".json" hidden />
+        <button id="btnReset" class="btn btn-danger-ghost" title="Reset all settings to FireRed defaults">↺ Reset</button>
+      </div>
+    </header>
+
+    <!-- Summary Bar + Tabs -->
+    <nav class="nav-bar">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="starters" role="tab">
+          <span class="tab-icon">🎒</span> Starters
+          <span class="badge" id="tabBadgeStarters">3</span>
+        </button>
+        <button class="tab-btn" data-tab="grass" role="tab">
+          <span class="tab-icon">🌿</span> Grass &amp; Encounters
+          <span class="badge" id="tabBadgeZones">27</span>
+        </button>
+        <button class="tab-btn" data-tab="worldmap" role="tab">
+          <span class="tab-icon">🗺️</span> World Map
+          <span class="badge" id="tabBadgeMapPins">23</span>
+        </button>
+        <button class="tab-btn" data-tab="trainers" role="tab">
+          <span class="tab-icon">⚔️</span> Trainers &amp; Gyms
+          <span class="badge" id="tabBadgeTrainers">15</span>
+        </button>
+        <button class="tab-btn" data-tab="marts" role="tab">
+          <span class="tab-icon">🛒</span> Poké Marts
+          <span class="badge" id="tabBadgeMarts">10</span>
+        </button>
+        <button class="tab-btn" data-tab="moves" role="tab">
+          <span class="tab-icon">💥</span> Moves &amp; Learnsets
+          <span class="badge" id="tabBadgeMoves">0</span>
+        </button>
+        <button class="tab-btn" data-tab="megas" role="tab">
+          <span class="tab-icon">🧬</span> Megas &amp; Key Stone
+          <span class="badge" id="tabBadgeMegas">94</span>
+        </button>
+        <button class="tab-btn" data-tab="shiny" role="tab">
+          <span class="tab-icon">✨</span> Shiny Odds &amp; Simulator
+          <span class="badge" id="tabBadgeShiny">1/4096</span>
+        </button>
+        <button class="tab-btn" data-tab="pokedex" role="tab">
+          <span class="tab-icon">📖</span> All Pokémon &amp; Hisui
+          <span class="badge" id="tabBadgeDex">1083</span>
+        </button>
+      </div>
+
+      <div class="save-indicator" id="saveIndicator">
+        <span class="dot"></span> <span id="syncStatusText">Auto-Save &amp; Live Sync ON</span>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- TAB 1: STARTERS -->
+      <section id="tab-starters" class="tab-panel active">
+        <div class="panel-header">
+          <div>
+            <h2>Starter Pokémon Selection</h2>
+            <p>Choose which Pokémon Professor Oak offers at the start of <strong>FireRed Origins</strong>. Pick from any of the 1,025 Pokémon.</p>
+          </div>
+          <div class="panel-actions">
+            <button id="btnAddStarterSlot" class="btn btn-primary">+ Add Starter Slot</button>
+          </div>
+        </div>
+
+        <div id="startersGrid" class="starters-grid"></div>
+      </section>
+
+      <!-- TAB 2: GRASS & ENCOUNTERS -->
+      <section id="tab-grass" class="tab-panel">
+        <div class="grass-layout">
+          <!-- Left Sidebar: Interactive Map + Zone List -->
+          <aside class="zones-sidebar">
+            <div class="sidebar-header">
+              <h3>Kanto &amp; Sevii Zones</h3>
+              <button id="btnAddCustomZone" class="btn btn-sm btn-secondary">+ Custom Grass</button>
+            </div>
+
+            <!-- Stylized Interactive Kanto Map -->
+            <div class="kanto-map-box">
+              <div class="kanto-map-title">Interactive Kanto Map (Click a Pin)</div>
+              <div id="kantoMapCanvas" class="kanto-map-canvas">
+                <!-- Pins injected by JS -->
+              </div>
+              <div class="map-legend">
+                <span><i class="leg-dot grass"></i> Grass</span>
+                <span><i class="leg-dot cave"></i> Cave</span>
+                <span><i class="leg-dot building"></i> Building</span>
+              </div>
+            </div>
+
+            <div class="zone-search-wrap">
+              <input id="zoneSearchInput" type="text" placeholder="Filter routes or caves..." />
+            </div>
+
+            <div id="zonesList" class="zones-list"></div>
+          </aside>
+
+          <!-- Right Area: Selected Zone Encounter Editor -->
+          <div class="zone-editor">
+            <div class="zone-editor-header" id="zoneEditorHeader">
+              <!-- Populated by JS -->
+            </div>
+
+            <div class="zone-toolbar">
+              <div class="weight-status" id="weightStatus">
+                Total Weight: <strong>100%</strong>
+              </div>
+              <div class="toolbar-btns">
+                <button id="btnNormalizeWeights" class="btn btn-sm btn-secondary" title="Scale weights so they sum to 100%">⚖ Normalize to 100%</button>
+                <button id="btnClearZone" class="btn btn-sm btn-danger-ghost">🗑 Clear Grass</button>
+                <button id="btnAddMonToZone" class="btn btn-sm btn-primary">+ Add Pokémon to Grass</button>
+              </div>
+            </div>
+
+            <div id="zoneEncountersList" class="encounters-list"></div>
+
+            <!-- Fixed / Legendary Encounters Section -->
+            <div class="fixed-section">
+              <div class="fixed-section-header">
+                <div>
+                  <h3>⚡ Fixed / Static Encounters (Legendaries &amp; Bosses)</h3>
+                  <p class="muted">Guaranteed overworld Pokémon in this location (e.g., Mewtwo in Cerulean Cave, Snorlax, Articuno).</p>
+                </div>
+                <button id="btnAddFixedToZone" class="btn btn-sm btn-shiny">+ Add Fixed Pokémon</button>
+              </div>
+              <div id="zoneFixedList" class="encounters-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: INTERACTIVE WORLD MAP (TRAINERS & ITEMS) -->
+      <section id="tab-worldmap" class="tab-panel">
+        <div class="worldmap-layout">
+          <div class="worldmap-stage-card">
+            <div class="worldmap-toolbar">
+              <div class="toggle-group">
+                <button id="btnMapModeSelect" class="seg-btn active">👆 Select</button>
+                <button id="btnMapModeTrainer" class="seg-btn">⚔️ + Place Trainer</button>
+                <button id="btnMapModeItem" class="seg-btn">🎁 + Place Item</button>
+              </div>
+              <div class="toolbar-btns">
+                <button id="btnMapZoomOut" class="btn btn-sm btn-secondary">－</button>
+                <button id="btnMapZoomReset" class="btn btn-sm btn-secondary">100%</button>
+                <button id="btnMapZoomIn" class="btn btn-sm btn-secondary">＋</button>
+              </div>
+            </div>
+
+            <div id="worldMapViewport" class="worldmap-viewport">
+              <div id="worldMapSurface" class="worldmap-surface">
+                <!-- Kanto Geography SVG + Pins injected by JS -->
+              </div>
+            </div>
+
+            <div class="map-legend" style="margin-top:10px;">
+              <span><i class="leg-dot" style="background:#ef4444;"></i> Trainer / Gym</span>
+              <span><i class="leg-dot" style="background:#fbbf24;"></i> Overworld Item / Mega Stone</span>
+              <span><i class="leg-dot" style="background:#22c55e;"></i> City / Route Landmark</span>
+              <span class="muted" style="margin-left:auto;">Drag to pan • Scroll or +/- to zoom</span>
+            </div>
+          </div>
+
+          <aside id="worldMapInspector" class="zone-editor">
+            <div class="empty-sim">Click any <strong>Trainer</strong> or <strong>Item</strong> pin on the Kanto map to view and edit it!</div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 3: TRAINERS & GYMS -->
+      <section id="tab-trainers" class="tab-panel">
+        <div class="split-layout">
+          <aside class="zones-sidebar">
+            <div class="sidebar-header">
+              <h3>Trainers &amp; Gyms</h3>
+              <button id="btnAddCustomTrainer" class="btn btn-sm btn-secondary">+ Add Trainer</button>
+            </div>
+            <div class="zone-search-wrap">
+              <input id="trainerSearchInput" type="text" placeholder="Filter trainer or location..." />
+            </div>
+            <div id="trainersList" class="zones-list"></div>
+          </aside>
+
+          <div class="zone-editor">
+            <div id="trainerEditorHeader" class="zone-editor-header"></div>
+            <div class="zone-toolbar">
+              <span class="muted" id="trainerPartyCount">Party: 0 / 6 Pokémon</span>
+              <div class="toolbar-btns">
+                <button id="btnAddMonToTrainer" class="btn btn-sm btn-primary">+ Add Pokémon to Team</button>
+              </div>
+            </div>
+            <div id="trainerPartyList" class="encounters-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: POKÉ MARTS -->
+      <section id="tab-marts" class="tab-panel">
+        <div class="split-layout">
+          <aside class="zones-sidebar">
+            <div class="sidebar-header">
+              <h3>Poké Mart Locations</h3>
+              <button id="btnAddCustomMart" class="btn btn-sm btn-secondary">+ Add Mart</button>
+            </div>
+            <div class="zone-search-wrap">
+              <input id="martSearchInput" type="text" placeholder="Filter city or mart..." />
+            </div>
+            <div id="martsList" class="zones-list"></div>
+          </aside>
+
+          <div class="zone-editor">
+            <div id="martEditorHeader" class="zone-editor-header"></div>
+            <div class="zone-toolbar">
+              <span class="muted" id="martItemCount">Items for Sale: 0</span>
+              <div class="toolbar-btns">
+                <button id="btnAddItemToMart" class="btn btn-sm btn-primary">+ Add Item to Mart</button>
+              </div>
+            </div>
+            <div id="martItemsList" class="encounters-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: MOVES & LEARNSETS -->
+      <section id="tab-moves" class="tab-panel">
+        <div class="split-layout">
+          <aside class="zones-sidebar">
+            <div class="sidebar-header">
+              <h3>Pokémon Learnsets</h3>
+              <button id="btnOpenCustomMove" class="btn btn-sm btn-shiny">+ Custom Move</button>
+            </div>
+            <div class="zone-search-wrap">
+              <input id="moveMonSearchInput" type="text" placeholder="Search any of 1,025 Pokémon..." />
+            </div>
+            <div id="moveMonsList" class="zones-list"></div>
+          </aside>
+
+          <div class="zone-editor">
+            <div id="moveEditorHeader" class="zone-editor-header"></div>
+            <div class="zone-toolbar">
+              <span class="muted" id="moveLearnsetCount">Moves: 0</span>
+              <div class="toolbar-btns">
+                <button id="btnAddMoveToMon" class="btn btn-sm btn-primary">+ Add Move at Level</button>
+              </div>
+            </div>
+            <div id="moveLearnsetList" class="encounters-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: MEGAS & KEY STONE -->
+      <section id="tab-megas" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Mega Evolutions &amp; Key Stone</h2>
+            <p>Enable Mega Evolutions from every generation and configure how the player obtains the Key Stone.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:18px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+            <div>
+              <h3 style="margin:0 0 4px;">🔑 Key Stone Acquisition (FireRed Origins Rule)</h3>
+              <p class="muted" style="margin:0;">Choose how the player unlocks Mega Evolution in-game.</p>
+            </div>
+            <select id="keyStoneSourceSelect" style="max-width:420px;">
+              <option value="lavender-gramps">Rescued Gramps (Mr. Fuji) in Lavender Town (Pokémon Tower)</option>
+              <option value="oak-lab">Professor Oak (Pallet Town Lab)</option>
+              <option value="celadon-mart">Buy Mega Ring at Celadon / Mega Emporium</option>
+              <option value="silph-co">Silph Co. President (Saffron City)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="dex-filters" style="grid-template-columns:1.5fr 1fr auto;">
+          <input id="megaSearchInput" type="text" placeholder="Search Mega Pokémon or Mega Stone (e.g. Charizard, Lucario, Gardevoir)..." />
+          <select id="megaStatusFilter">
+            <option value="all">All Mega Forms</option>
+            <option value="enabled">Enabled Only</option>
+          </select>
+          <span id="megaCountLabel" class="dex-count">94 Mega Forms</span>
+        </div>
+
+        <div id="megasGrid" class="dex-grid"></div>
+      </section>
+
+      <!-- TAB 7: SHINY ODDS & SIMULATOR -->
+      <section id="tab-shiny" class="tab-panel">
+        <div class="shiny-layout">
+          <div class="card shiny-config-card">
+            <h2>✨ Shiny Encounter Probability</h2>
+            <p class="muted">Set the base probability of encountering a Shiny Pokémon in tall grass, caves, and starters.</p>
+
+            <div class="shiny-display-box">
+              <div class="shiny-fraction" id="shinyFractionDisplay">1 / 4096</div>
+              <div class="shiny-percent" id="shinyPercentDisplay">0.024414% per encounter</div>
+            </div>
+
+            <div class="form-group">
+              <label for="shinyDenominatorInput">Custom Denominator (1 in N):</label>
+              <div class="input-row">
+                <span class="prefix">1 /</span>
+                <input id="shinyDenominatorInput" type="number" min="1" max="65536" value="4096" />
+              </div>
+              <input id="shinySlider" type="range" min="1" max="8192" value="4096" />
+            </div>
+
+            <div class="presets-wrap">
+              <span class="label-sm">Quick Presets:</span>
+              <div class="presets-grid">
+                <button class="preset-btn" data-odds="8192">1/8192 (Gen 3)</button>
+                <button class="preset-btn" data-odds="4096">1/4096 (Modern)</button>
+                <button class="preset-btn" data-odds="1024">1/1024 (Boosted)</button>
+                <button class="preset-btn" data-odds="512">1/512 (Charm)</button>
+                <button class="preset-btn" data-odds="100">1/100 (High)</button>
+                <button class="preset-btn" data-odds="10">1/10 (Ultra)</button>
+                <button class="preset-btn" data-odds="1">1/1 (Always)</button>
+              </div>
+            </div>
+
+            <div class="toggle-row">
+              <label class="switch-label">
+                <input type="checkbox" id="shinyCharmToggle" />
+                <span>Enable Shiny Charm Bonus (+2 extra shiny rolls, ~3× odds)</span>
+              </label>
+            </div>
+            <div class="effective-odds-note" id="effectiveOddsNote"></div>
+          </div>
+
+          <div class="card simulator-card">
+            <h2>🎲 Live Grass &amp; Shiny Simulator</h2>
+            <p class="muted">Test your configured grass encounter tables and shiny probability in real time.</p>
+
+            <div class="sim-controls">
+              <select id="simZoneSelect"></select>
+              <button id="btnSimOne" class="btn btn-primary">Walk in Grass (1×)</button>
+              <button id="btnSimTen" class="btn btn-secondary">Hunt 10×</button>
+              <button id="btnSimUntilShiny" class="btn btn-shiny">✨ Hunt Until Shiny</button>
+            </div>
+
+            <div id="simStatsBar" class="sim-stats-bar">
+              <span>Encounters Rolled: <strong id="simTotalRolls">0</strong></span>
+              <span>Shinies Found: <strong id="simTotalShinies">0</strong></span>
+            </div>
+
+            <div id="simResults" class="sim-results">
+              <div class="empty-sim">Click a button above to test your encounter table!</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: ALL 1025 POKEDEX -->
+      <section id="tab-pokedex" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>All 1,025 Pokémon Directory</h2>
+            <p>Browse every Pokémon from #0001 Bulbasaur to #1025 Pecharunt with Pokémon Showdown sprites.</p>
+          </div>
+        </div>
+
+        <div class="dex-filters">
+          <input id="dexSearchInput" type="text" placeholder="Search by name or # (e.g. Charizard, 25, Pecharunt)..." />
+          <select id="dexGenFilter">
+            <option value="all">All Generations &amp; Regions</option>
+            <option value="hisui">Hisui Forms (Legends: Arceus)</option>
+            <option value="alola">Alola Forms</option>
+            <option value="galar">Galar Forms</option>
+            <option value="paldea">Paldea Forms</option>
+            <option value="1">Gen 1 (Kanto #1–151)</option>
+            <option value="2">Gen 2 (Johto #152–251)</option>
+            <option value="3">Gen 3 (Hoenn #252–386)</option>
+            <option value="4">Gen 4 (Sinnoh #387–493)</option>
+            <option value="5">Gen 5 (Unova #494–649)</option>
+            <option value="6">Gen 6 (Kalos #650–721)</option>
+            <option value="7">Gen 7 (Alola #722–809)</option>
+            <option value="8">Gen 8 (Galar/Hisui #810–905)</option>
+            <option value="9">Gen 9 (Paldea #906–1025)</option>
+          </select>
+          <select id="dexTypeFilter">
+            <option value="all">All Types</option>
+          </select>
+          <span id="dexCountLabel" class="dex-count">Showing 1025 Pokémon</span>
+        </div>
+
+        <div id="dexGrid" class="dex-grid"></div>
+        <div id="dexLoadMoreWrap" class="load-more-wrap">
+          <button id="btnDexLoadMore" class="btn btn-secondary">Load More Pokémon</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Pokémon Picker Modal (for Starters & Grass Encounters) -->
+  <div id="pickerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="pickerTitle">Select Pokémon</h3>
+          <p id="pickerSubtitle" class="muted">Choose from all 1,025 Pokémon</p>
+        </div>
+        <button id="btnClosePicker" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="picker-filters">
+        <input id="pickerSearchInput" type="text" placeholder="Search name or #..." />
+        <select id="pickerGenFilter">
+          <option value="all">All Gens &amp; Regions</option>
+          <option value="hisui">Hisui Forms</option>
+          <option value="alola">Alola Forms</option>
+          <option value="galar">Galar Forms</option>
+          <option value="paldea">Paldea Forms</option>
+          <option value="1">Gen 1</option>
+          <option value="2">Gen 2</option>
+          <option value="3">Gen 3</option>
+          <option value="4">Gen 4</option>
+          <option value="5">Gen 5</option>
+          <option value="6">Gen 6</option>
+          <option value="7">Gen 7</option>
+          <option value="8">Gen 8</option>
+          <option value="9">Gen 9</option>
+        </select>
+        <select id="pickerTypeFilter">
+          <option value="all">All Types</option>
+        </select>
+      </div>
+
+      <div id="pickerGrid" class="picker-grid"></div>
+    </div>
+  </div>
+
+  <!-- Custom Zone Modal -->
+  <div id="customZoneModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3>Add Custom Grass / Zone</h3>
+        <button id="btnCloseCustomZone" class="icon-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="customZoneName">Zone Name</label>
+          <input id="customZoneName" type="text" placeholder="e.g. Secret Meadow" />
+        </div>
+        <div class="form-group">
+          <label for="customZoneSubtitle">Description / Location</label>
+          <input id="customZoneSubtitle" type="text" placeholder="e.g. North of Pallet Town" />
+        </div>
+        <div class="form-group">
+          <label for="customZoneTerrain">Terrain Type</label>
+          <select id="customZoneTerrain">
+            <option value="grass">Tall Grass</option>
+            <option value="cave">Cave / Tunnel</option>
+            <option value="building">Building / Ruins</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button id="btnSaveCustomZone" class="btn btn-primary">Create Zone</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Item Picker Modal (for Poké Marts) -->
+  <div id="itemPickerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="itemPickerTitle">Add Item to Poké Mart</h3>
+          <p class="muted">Pick from standard items or add a custom item</p>
+        </div>
+        <button id="btnCloseItemPicker" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="picker-filters">
+        <input id="itemSearchInput" type="text" placeholder="Search item name..." />
+        <select id="itemCategoryFilter">
+          <option value="all">All Categories</option>
+          <option value="Poké Balls">Poké Balls</option>
+          <option value="Medicine">Medicine</option>
+          <option value="Field">Field</option>
+          <option value="Training">Training</option>
+          <option value="Evolution">Evolution</option>
+          <option value="Held Item">Held Item</option>
+          <option value="Mega Stones">Mega Stones</option>
+        </select>
+        <div style="display:flex;gap:6px;">
+          <input id="customItemNameInput" type="text" placeholder="Or custom item name..." />
+          <button id="btnAddCustomItemToMart" class="btn btn-sm btn-secondary" style="white-space:nowrap;">+ Custom</button>
+        </div>
+      </div>
+      <div id="itemPickerGrid" class="picker-grid"></div>
+    </div>
+  </div>
+
+  <!-- Collaborate & Share Modal -->
+  <div id="collabModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-md">
+      <div class="modal-header">
+        <div>
+          <h3>🤝 Team Collaboration &amp; Live Sync</h3>
+          <p class="muted">Work together in real time—edits merge by route, trainer, and mart automatically.</p>
+        </div>
+        <button id="btnCloseCollab" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="collab-body">
+        <div class="form-group">
+          <label for="collabNameInput">Your Name (shown to teammates)</label>
+          <input id="collabNameInput" type="text" maxlength="24" placeholder="e.g. Nija" />
+        </div>
+
+        <div class="collab-box">
+          <div class="collab-box-title">Same Wi-Fi / LAN Link (Share with friends nearby)</div>
+          <div class="input-row" style="margin-bottom:4px;">
+            <input id="collabLanUrl" type="text" readonly value="http://localhost:8765" />
+            <button id="btnCopyLanUrl" class="btn btn-sm btn-primary" style="white-space:nowrap;">Copy Link</button>
+          </div>
+          <div class="muted" style="font-size:0.76rem;">For friends on a different network, run <code>cloudflared tunnel --url http://localhost:8765</code> and share the generated URL.</div>
+        </div>
+
+        <div class="collab-box">
+          <div class="collab-box-title">Online Teammates &amp; Recent Edits</div>
+          <div id="collabUsersList" class="collab-users-list"></div>
+          <div id="collabActivityList" class="collab-activity-list"></div>
+        </div>
+
+        <div class="collab-box">
+          <div class="collab-box-title">Merge a Teammate's Offline JSON</div>
+          <p class="muted" style="font-size:0.78rem;margin:0 0 8px;">If a friend edited offline and sent you a <code>.json</code> file, merge specific sections without overwriting your other work:</p>
+          <div class="merge-checks">
+            <label><input type="checkbox" id="mergeStarters" checked /> Starters</label>
+            <label><input type="checkbox" id="mergeZones" checked /> Grass &amp; Fixed</label>
+            <label><input type="checkbox" id="mergeTrainers" checked /> Trainers</label>
+            <label><input type="checkbox" id="mergeMarts" checked /> Poké Marts</label>
+          </div>
+          <label class="btn btn-sm btn-secondary" for="mergeJsonInput" style="margin-top:8px;">🔀 Choose Teammate JSON to Merge</label>
+          <input id="mergeJsonInput" type="file" accept=".json" hidden />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Move Picker Modal -->
+  <div id="movePickerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="movePickerTitle">Add Move at Level</h3>
+          <p class="muted">Pick a standard or custom move and set the level it is learned</p>
+        </div>
+        <button id="btnCloseMovePicker" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="picker-filters">
+        <input id="moveSearchInput" type="text" placeholder="Search move (e.g. Flamethrower, Plasma Fist)..." />
+        <select id="moveTypeFilter">
+          <option value="all">All Types</option>
+        </select>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="muted" style="font-size:0.82rem;white-space:nowrap;">Learn at Lv:</span>
+          <input id="moveLevelInput" type="number" min="1" max="100" value="10" style="width:72px;" />
+        </div>
+      </div>
+      <div id="movePickerGrid" class="picker-grid"></div>
+    </div>
+  </div>
+
+  <!-- Create Custom Move Modal -->
+  <div id="customMoveModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3>✨ Create Custom Move</h3>
+        <button id="btnCloseCustomMove" class="icon-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="cmName">Move Name</label>
+          <input id="cmName" type="text" placeholder="e.g. Plasma Fist" />
+        </div>
+        <div class="form-group">
+          <label for="cmType">Type</label>
+          <select id="cmType"></select>
+        </div>
+        <div class="form-group">
+          <label for="cmCategory">Category</label>
+          <select id="cmCategory">
+            <option value="Physical">Physical</option>
+            <option value="Special">Special</option>
+            <option value="Status">Status</option>
+          </select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+          <div class="form-group">
+            <label for="cmPower">Power</label>
+            <input id="cmPower" type="number" min="0" max="300" value="100" />
+          </div>
+          <div class="form-group">
+            <label for="cmAcc">Accuracy</label>
+            <input id="cmAcc" type="number" min="1" max="100" value="100" />
+          </div>
+          <div class="form-group">
+            <label for="cmPp">PP</label>
+            <input id="cmPp" type="number" min="1" max="40" value="15" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btnSaveCustomMove" class="btn btn-primary">Save Custom Move</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wild Ability Probability Modal -->
+  <div id="abilityModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <div>
+          <h3 id="abilityModalTitle">Wild Ability Probabilities</h3>
+          <p id="abilityModalSubtitle" class="muted">Set % chance for each ability</p>
+        </div>
+        <button id="btnCloseAbilityModal" class="icon-btn">✕</button>
+      </div>
+      <div id="abilityModalBody" class="collab-body"></div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button id="btnAddCustomAbilityRow" class="btn btn-sm btn-secondary">+ Custom Ability</button>
+        <button id="btnSaveAbilityModal" class="btn btn-sm btn-primary">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Searchable Ability Picker Modal -->
+  <div id="abilityPickerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3>⚡ Search All Abilities</h3>
+          <p class="muted">Search from all 322+ abilities or create your own custom ability</p>
+        </div>
+        <button id="btnCloseAbilityPicker" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="picker-filters" style="grid-template-columns:1.5fr 1fr;">
+        <input id="abilitySearchInput" type="text" placeholder="Search ability (e.g. Protean, Battle Bond, Huge Power)..." />
+        <div style="display:flex;gap:6px;">
+          <input id="customAbilityCreateInput" type="text" placeholder="Or type new custom ability..." />
+          <button id="btnUseCustomAbilityName" class="btn btn-sm btn-primary" style="white-space:nowrap;">+ Use Custom</button>
+        </div>
+      </div>
+      <div id="abilityPickerGrid" class="picker-grid"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="data/pokemon_1025.js?v=rr5"></script>
+  <script src="data/firered_locations.js?v=rr5"></script>
+  <script src="data/firered_trainers_marts.js?v=rr5"></script>
+  <script src="data/firered_moves.js?v=rr5"></script>
+  <script src="data/firered_megas.js?v=rr5"></script>
+  <script src="app.js?v=rr5"></script>
+</body>
+</html>
