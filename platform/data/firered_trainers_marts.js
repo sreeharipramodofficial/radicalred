@@ -286,15 +286,94 @@ window.FIRERED_TRAINERS = [
     ]
   },
   {
+    id: "rival-oaks-lab",
+    name: "Rival (Oak's Lab)",
+    title: "First Rival Battle",
+    location: "Pallet Town (Oak's Lab)",
+    category: "Rivals & Bosses",
+    x: 22, y: 81,
+    party: [
+      { num: 4, level: 5, ability: "Blaze", heldItem: "None", shiny: false, moves: ["Scratch", "Growl"] }
+    ]
+  },
+  {
     id: "rival-route22",
-    name: "Rival (Route 22)",
+    name: "Rival (Route 22 Early)",
     title: "Early Rival Encounter",
     location: "Route 22",
-    category: "Route Trainers",
+    category: "Rivals & Bosses",
     x: 14, y: 63,
     party: [
-      { num: 16, level: 9, heldItem: "None", shiny: false, moves: ["Tackle", "Sand Attack", "Gust"] },
-      { num: 4, level: 9, heldItem: "None", shiny: false, moves: ["Scratch", "Growl", "Ember"] }
+      { num: 396, level: 9, ability: "Keen Eye", heldItem: "None", shiny: false, moves: ["Tackle", "Quick Attack", "Wing Attack"] },
+      { num: 4, level: 9, ability: "Blaze", heldItem: "Oran Berry", shiny: false, moves: ["Scratch", "Growl", "Ember"] }
+    ]
+  },
+  {
+    id: "rival-cerulean",
+    name: "Rival (Cerulean Bridge)",
+    title: "Nugget Bridge Rival",
+    location: "Cerulean City (North)",
+    category: "Rivals & Bosses",
+    x: 64, y: 21,
+    party: [
+      { num: 397, level: 21, ability: "Intimidate", heldItem: "None", shiny: false, moves: ["Wing Attack", "Quick Attack", "Double Team"] },
+      { num: 63, level: 20, ability: "Magic Guard", heldItem: "None", shiny: false, moves: ["Psybeam", "Hidden Power", "Shock Wave"] },
+      { num: 5, level: 23, ability: "Blaze", heldItem: "Sitrus Berry", shiny: false, moves: ["Fire Fang", "Dragon Rage", "Smokescreen"] }
+    ]
+  },
+  {
+    id: "rival-ss-anne",
+    name: "Rival (S.S. Anne)",
+    title: "Vermilion Harbor Rival",
+    location: "Vermilion City (S.S. Anne)",
+    category: "Rivals & Bosses",
+    x: 66, y: 66,
+    party: [
+      { num: 397, level: 27, ability: "Intimidate", heldItem: "None", shiny: false, moves: ["Aerial Ace", "Take Down", "Quick Attack"] },
+      { num: 64, level: 27, ability: "Magic Guard", heldItem: "Focus Sash", shiny: false, moves: ["Psybeam", "Shock Wave", "Recover"] },
+      { num: 5, level: 29, ability: "Blaze", heldItem: "Sitrus Berry", shiny: false, moves: ["Flamethrower", "Dragon Breath", "Slash"] }
+    ]
+  },
+  {
+    id: "rival-lavender",
+    name: "Rival (Pokémon Tower)",
+    title: "Lavender Town Rival",
+    location: "Lavender Town (Pokémon Tower)",
+    category: "Rivals & Bosses",
+    x: 84, y: 44,
+    party: [
+      { num: 398, level: 37, ability: "Intimidate", heldItem: "None", shiny: false, moves: ["Brave Bird", "Close Combat", "Quick Attack"] },
+      { num: 130, level: 37, ability: "Intimidate", heldItem: "Wacan Berry", shiny: false, moves: ["Waterfall", "Crunch", "Dragon Dance"] },
+      { num: 64, level: 38, ability: "Magic Guard", heldItem: "Focus Sash", shiny: false, moves: ["Psychic", "Dazzling Gleam", "Shadow Ball"] },
+      { num: 6, level: 40, ability: "Blaze", heldItem: "Charizardite Y", shiny: false, moves: ["Flamethrower", "Air Slash", "Dragon Pulse", "Roost"] }
+    ]
+  },
+  {
+    id: "rival-silph",
+    name: "Rival (Silph Co.)",
+    title: "Saffron City Rival",
+    location: "Saffron City (Silph Co.)",
+    category: "Rivals & Bosses",
+    x: 63, y: 44,
+    party: [
+      { num: 398, level: 53, ability: "Reckless", heldItem: "Choice Scarf", shiny: false, moves: ["Brave Bird", "Double-Edge", "Close Combat", "U-turn"] },
+      { num: 130, level: 53, ability: "Intimidate", heldItem: "Lum Berry", shiny: false, moves: ["Waterfall", "Crunch", "Earthquake", "Dragon Dance"] },
+      { num: 65, level: 54, ability: "Magic Guard", heldItem: "Focus Sash", shiny: false, moves: ["Psychic", "Focus Blast", "Shadow Ball", "Dazzling Gleam"] },
+      { num: 6, level: 56, ability: "Drought", heldItem: "Charizardite Y", shiny: false, moves: ["Flamethrower", "Solar Beam", "Air Slash", "Roost"] }
+    ]
+  },
+  {
+    id: "rival-route22-late",
+    name: "Rival (Route 22 Late)",
+    title: "Pre-Victory Road Rival",
+    location: "Route 22",
+    category: "Rivals & Bosses",
+    x: 12, y: 61,
+    party: [
+      { num: 398, level: 68, ability: "Reckless", heldItem: "Choice Scarf", shiny: false, moves: ["Brave Bird", "Double-Edge", "Close Combat", "U-turn"] },
+      { num: 130, level: 68, ability: "Moxie", heldItem: "Mystic Water", shiny: false, moves: ["Waterfall", "Crunch", "Earthquake", "Dragon Dance"] },
+      { num: 65, level: 69, ability: "Magic Guard", heldItem: "Focus Sash", shiny: false, moves: ["Psychic", "Focus Blast", "Shadow Ball", "Dazzling Gleam"] },
+      { num: 6, level: 71, ability: "Drought", heldItem: "Charizardite Y", shiny: false, moves: ["Fire Blast", "Solar Beam", "Air Slash", "Roost"] }
     ]
   },
   {

@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'radical_red_config_v4';
+  const STORAGE_KEY = 'radical_red_config_v5';
   const COLLAB_NAME_KEY = 'firered_origins_collab_name';
   const POKEMON_LIST = window.POKEMON_1025 || [];
   const POKEMON_BY_NUM = new Map();

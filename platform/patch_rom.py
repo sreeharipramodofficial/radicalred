@@ -60,6 +60,44 @@ def gen3_dec(b: bytes) -> str:
     return "".join(res)
 
 
+def gen3_enc_text(s: str) -> bytes:
+    tbl = {
+        " ": 0x00, "!": 0xAB, "?": 0xAC, ".": 0xAD, "-": 0xAE,
+        "'": 0xB4, ",": 0xB8, "\n": 0xFE, "\l": 0xFA, "\p": 0xFB,
+    }
+    out = []
+    for c in s:
+        if "A" <= c <= "Z":
+            out.append(0xBB + ord(c) - ord("A"))
+        elif "a" <= c <= "z":
+            out.append(0xD5 + ord(c) - ord("a"))
+        elif c in tbl:
+            out.append(tbl[c])
+        else:
+            out.append(0x00)
+    return bytes(out)
+
+
+def replace_fixed_len_gen3(data: bytearray, start: int, end: int, old_str: str, new_str: str) -> int:
+    old_b = gen3_enc_text(old_str)
+    new_b = gen3_enc_text(new_str)
+    if len(new_b) > len(old_b):
+        new_b = new_b[:len(old_b)]
+    elif len(new_b) < len(old_b):
+        # Pad with 0x00 (space) or keep clean
+        new_b = new_b + bytes([0x00] * (len(old_b) - len(new_b)))
+    count = 0
+    pos = start
+    while True:
+        idx = data.find(old_b, pos, end)
+        if idx == -1:
+            break
+        data[idx : idx + len(old_b)] = new_b
+        count += 1
+        pos = idx + len(old_b)
+    return count
+
+
 def load_rom_species_map(data: bytes) -> dict[str, int]:
     base = 0x7238B4
     name_to_id = {}
@@ -124,7 +162,15 @@ def main():
         # Ball 3 (Charmander slot): VAR_TEMP_2 = s1, VAR_TEMP_3 (rival) = s2
         struct.pack_into("<H", data, 0x169DB8, s1)
         struct.pack_into("<H", data, 0x169DBD, s2)
-        print(f"Patched Starters (ROM + Oak's Lab) -> {starters[0]['name']} ({s0}), {starters[1]['name']} ({s1}), {starters[2]['name']} ({s2})")
+        # Patch Oak's Lab Rival Trainer parties (Trainer 326=Bulba slot, 327=Charm slot, 325=Squirtle slot)
+        struct.pack_into("<H", data, 0x23B7FC, s0)  # 0x23B7F8 + 4
+        struct.pack_into("<H", data, 0x23B804, s1)  # 0x23B800 + 4
+        struct.pack_into("<H", data, 0x23B7F4, s2)  # 0x23B7F0 + 4
+        # Patch Oak's Lab dialogue names ("Bulbasaur", "Charmander", "Squirtle")
+        replace_fixed_len_gen3(data, 0x18E100, 0x18E380, "Bulbasaur", starters[0]["name"])
+        replace_fixed_len_gen3(data, 0x18E100, 0x18E380, "Charmander", starters[1]["name"])
+        replace_fixed_len_gen3(data, 0x18E100, 0x18E380, "Squirtle", starters[2]["name"])
+        print(f"Patched Starters (ROM + Oak's Lab + Rival + Dialogue) -> {starters[0]['name']} ({s0}), {starters[1]['name']} ({s1}), {starters[2]['name']} ({s2})")
 
     # 2. Index gWildMonHeaders (0x3c9cb8 .. 0x3ca708)
     headers = {}
