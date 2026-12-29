@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pokémon Radical Red — Game Designer Platform</title>
-  <link rel="stylesheet" href="styles.css?v=rr7" />
+  <link rel="stylesheet" href="styles.css?v=rr8" />
 </head>
 <body>
   <div class="app-shell">
@@ -169,9 +169,46 @@
         </div>
       </section>
 
-      <!-- TAB: INTERACTIVE WORLD MAP (TRAINERS & ITEMS) -->
+      <!-- TAB: INTERACTIVE WORLD MAP (POLYGON-STYLE: LOCATIONS, ITEMS, TRAINERS & NPCS) -->
       <section id="tab-worldmap" class="tab-panel">
-        <div class="worldmap-layout">
+        <div class="worldmap-layout-3">
+          <!-- Left Filter Sidebar (Polygon style) -->
+          <aside class="zones-sidebar worldmap-filters">
+            <div class="sidebar-header">
+              <h3>🗺️ Kanto Map Filters</h3>
+              <a href="https://www.polygon.com/map/pokemon-firered-leafgreen-frlg-kanto-interactive-map/" target="_blank" class="btn btn-sm btn-secondary" title="Open Polygon FRLG Reference Map">🌐 Polygon</a>
+            </div>
+            <div class="zone-search-wrap">
+              <input id="wmapSearchInput" type="text" placeholder="Search pins, trainers, items, TMs..." />
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button id="btnWmapShowAll" class="btn btn-sm btn-secondary" style="flex:1;justify-content:center;">Show All</button>
+              <button id="btnWmapHideAll" class="btn btn-sm btn-secondary" style="flex:1;justify-content:center;">Hide All</button>
+            </div>
+
+            <div class="wmap-filter-group">
+              <div class="wmap-filter-title">Locations</div>
+              <label class="wmap-chk"><input type="checkbox" class="wmap-cat-chk" value="pokecenter" checked /> 🏥 Pokémon Center</label>
+              <label class="wmap-chk"><input type="checkbox" class="wmap-cat-chk" value="mart" checked /> 🛒 Poké Mart</label>
+              <label class="wmap-chk"><input type="checkbox" class="wmap-cat-chk" value="gym" checked /> 🏟️ Gym</label>
+              <label class="wmap-chk"><input type="checkbox" class="wmap-cat-chk" value="misc" checked /> 📍 Misc Location</label>
+            </div>
+
+            <div class="wmap-filter-group">
+              <div class="wmap-filter-title">Items</div>
+              <label class="wmap-chk"><input type="checkbox" class="wmap-cat-chk" value="item" checked /> 🎁 Item / Mega Stone</label>
+              <label class="wmap-chk"><input type="checkbox" class="wmap-cat-chk" value="tm" checked /> 💿 TM / HM</label>
+            </div>
+
+            <div class="wmap-filter-group">
+              <div class="wmap-filter-title">NPCs &amp; Trainers</div>
+              <label class="wmap-chk"><input type="checkbox" class="wmap-cat-chk" value="trainer" checked /> ⚔️ Trainer</label>
+              <label class="wmap-chk"><input type="checkbox" class="wmap-cat-chk" value="gymleader" checked /> 🏆 Gym Leader / E4</label>
+              <label class="wmap-chk"><input type="checkbox" class="wmap-cat-chk" value="npc" checked /> 💬 NPC</label>
+            </div>
+          </aside>
+
+          <!-- Center Interactive Map -->
           <div class="worldmap-stage-card">
             <div class="worldmap-toolbar">
               <div class="toggle-group">
@@ -180,7 +217,6 @@
                 <button id="btnMapModeItem" class="seg-btn">🎁 + Place Item</button>
               </div>
               <div class="toolbar-btns">
-                <a href="https://pkmnmap.com/Maps/FireRedLeafGreen/" target="_blank" class="btn btn-sm btn-secondary" title="Open full pkmnmap.com reference">🌐 pkmnmap.com</a>
                 <button id="btnMapZoomOut" class="btn btn-sm btn-secondary">－</button>
                 <button id="btnMapZoomReset" class="btn btn-sm btn-secondary">100%</button>
                 <button id="btnMapZoomIn" class="btn btn-sm btn-secondary">＋</button>
@@ -188,21 +224,14 @@
             </div>
 
             <div id="worldMapViewport" class="worldmap-viewport">
-              <div id="worldMapSurface" class="worldmap-surface">
-                <!-- Kanto Geography SVG + Pins injected by JS -->
-              </div>
+              <div id="worldMapSurface" class="worldmap-surface"></div>
             </div>
-
-            <div class="map-legend" style="margin-top:10px;">
-              <span><i class="leg-dot" style="background:#ef4444;"></i> Trainer / Gym</span>
-              <span><i class="leg-dot" style="background:#fbbf24;"></i> Overworld Item / Mega Stone</span>
-              <span><i class="leg-dot" style="background:#22c55e;"></i> City / Route Landmark</span>
-              <span class="muted" style="margin-left:auto;">Drag to pan • Scroll or +/- to zoom</span>
-            </div>
+            <div class="muted" style="font-size:0.75rem;margin-top:8px;">Drag to pan • Scroll or +/- to zoom • Click any pin to view &amp; edit</div>
           </div>
 
+          <!-- Right Inspector -->
           <aside id="worldMapInspector" class="zone-editor">
-            <div class="empty-sim">Click any <strong>Trainer</strong> or <strong>Item</strong> pin on the Kanto map to view and edit it!</div>
+            <div class="empty-sim">Click any <strong>Trainer</strong>, <strong>Item / TM</strong>, <strong>Location</strong>, or <strong>NPC</strong> pin on the Kanto map to view &amp; edit it!</div>
           </aside>
         </div>
       </section>
@@ -522,6 +551,8 @@
           <option value="Evolution">Evolution</option>
           <option value="Held Item">Held Item</option>
           <option value="Mega Stones">Mega Stones</option>
+          <option value="TM/HM">TM / HM</option>
+          <option value="Item">All Other Items (2200+)</option>
         </select>
         <div style="display:flex;gap:6px;">
           <input id="customItemNameInput" type="text" placeholder="Or custom item name..." />
@@ -691,11 +722,12 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden"></div>
 
-  <script src="data/pokemon_1025.js?v=rr7"></script>
-  <script src="data/firered_locations.js?v=rr7"></script>
-  <script src="data/firered_trainers_marts.js?v=rr7"></script>
-  <script src="data/firered_moves.js?v=rr7"></script>
-  <script src="data/firered_megas.js?v=rr7"></script>
-  <script src="app.js?v=rr7"></script>
+  <script src="data/pokemon_1025.js?v=rr8"></script>
+  <script src="data/firered_locations.js?v=rr8"></script>
+  <script src="data/firered_trainers_marts.js?v=rr8"></script>
+  <script src="data/firered_items_all.js?v=rr8"></script>
+  <script src="data/firered_moves.js?v=rr8"></script>
+  <script src="data/firered_megas.js?v=rr8"></script>
+  <script src="app.js?v=rr8"></script>
 </body>
 </html>

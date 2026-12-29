@@ -404,6 +404,45 @@ body {
 .starter-btn-row .btn { flex: 1; justify-content: center; }
 
 /* World Map Tab */
+/* World Map Tab (3-Column Polygon-style) */
+.worldmap-layout-3 {
+  display: grid;
+  grid-template-columns: 245px 1.15fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 1180px) {
+  .worldmap-layout-3 { grid-template-columns: 1fr; }
+}
+.wmap-filter-group {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wmap-filter-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+.wmap-chk {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.wmap-pin.gymleader { background: #eab308; color: #111827; }
+.wmap-pin.tm { background: #06b6d4; color: #082f49; }
+.wmap-pin.npc { background: #22c55e; color: #052e16; }
+.wmap-pin.pokecenter { background: #ec4899; color: #fff; }
+.wmap-pin.mart { background: #3b82f6; color: #fff; }
+.wmap-pin.gym { background: #14b8a6; color: #042f2e; }
+.wmap-pin.misc { background: #a855f7; color: #fff; }
+
 .worldmap-layout {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
@@ -411,7 +450,46 @@ body {
   align-items: start;
 }
 @media (max-width: 1080px) {
-  .worldmap-layout { grid-template-columns: 1fr; }
+  /* World Map Tab (3-Column Polygon-style) */
+.worldmap-layout-3 {
+  display: grid;
+  grid-template-columns: 245px 1.15fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 1180px) {
+  .worldmap-layout-3 { grid-template-columns: 1fr; }
+}
+.wmap-filter-group {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.wmap-filter-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+.wmap-chk {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.wmap-pin.gymleader { background: #eab308; color: #111827; }
+.wmap-pin.tm { background: #06b6d4; color: #082f49; }
+.wmap-pin.npc { background: #22c55e; color: #052e16; }
+.wmap-pin.pokecenter { background: #ec4899; color: #fff; }
+.wmap-pin.mart { background: #3b82f6; color: #fff; }
+.wmap-pin.gym { background: #14b8a6; color: #042f2e; }
+.wmap-pin.misc { background: #a855f7; color: #fff; }
+
+.worldmap-layout { grid-template-columns: 1fr; }
 }
 .worldmap-stage-card {
   background: var(--surface);

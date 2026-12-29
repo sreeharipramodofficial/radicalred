@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'radical_red_config_v5';
+  const STORAGE_KEY = 'radical_red_config_v6';
   const COLLAB_NAME_KEY = 'firered_origins_collab_name';
   const POKEMON_LIST = window.POKEMON_1025 || [];
   const POKEMON_BY_NUM = new Map();
@@ -30,7 +30,7 @@
     Steel: '#64748b', Fairy: '#f472b6'
   };
 
-  // Ensure ALL Mega Stones from FIRERED_MEGAS (including Raichunite X/Y, etc.) are in FIRERED_ITEMS
+  // Ensure ALL Mega Stones & ALL 2,222 Pokemon items are available in FIRERED_ITEMS
   (function syncAllMegaStonesIntoItems() {
     const items = window.FIRERED_ITEMS || [];
     const existing = new Set(items.map(it => it.name.toLowerCase()));
@@ -44,6 +44,12 @@
           category: 'Mega Stones',
           defaultPrice: 3000
         });
+      }
+    });
+    (window.ALL_POKEMON_ITEMS || []).forEach(it => {
+      if (!existing.has(it.name.toLowerCase())) {
+        existing.add(it.name.toLowerCase());
+        items.push(it);
       }
     });
   })();
@@ -1780,12 +1786,17 @@
     });
   }
 
-  function openItemPicker() {
+  let itemPickerCallback = null;
+
+  function openItemPicker(onSelect = null) {
+    itemPickerCallback = onSelect;
+    document.getElementById('itemPickerTitle').textContent = onSelect ? 'Choose Item (All 2,200+ Pokémon Items)' : 'Add Item to Poké Mart';
     document.getElementById('itemSearchInput').value = '';
     document.getElementById('itemCategoryFilter').value = 'all';
     document.getElementById('customItemNameInput').value = '';
     document.getElementById('itemPickerModal').classList.remove('hidden');
     renderItemPickerGrid();
+    document.getElementById('itemSearchInput').focus();
   }
 
   function renderItemPickerGrid() {
@@ -1795,7 +1806,7 @@
       if (cat !== 'all' && it.category !== cat) return false;
       if (q && !it.name.toLowerCase().includes(q)) return false;
       return true;
-    });
+    }).slice(0, 120);
 
     const grid = document.getElementById('itemPickerGrid');
     grid.innerHTML = '';
@@ -1808,13 +1819,18 @@
         <span class="muted" style="font-size:0.75rem;">₽${it.defaultPrice}</span>
       `;
       btn.addEventListener('click', () => {
-        const mart = state.marts.find(m => m.id === selectedMartId);
-        if (mart) {
-          mart.items.push({ id: it.id, name: it.name, price: it.defaultPrice });
-          saveState();
-          renderMartsSidebar();
-          renderMartEditor();
-          showToast(`Added ${it.name} to ${mart.name}`);
+        if (itemPickerCallback) {
+          itemPickerCallback(it);
+          itemPickerCallback = null;
+        } else {
+          const mart = state.marts.find(m => m.id === selectedMartId);
+          if (mart) {
+            mart.items.push({ id: it.id, name: it.name, price: it.defaultPrice });
+            saveState();
+            renderMartsSidebar();
+            renderMartEditor();
+            showToast(`Added ${it.name} to ${mart.name}`);
+          }
         }
         document.getElementById('itemPickerModal').classList.add('hidden');
       });
@@ -1824,7 +1840,7 @@
 
   function initMarts() {
     document.getElementById('martSearchInput').addEventListener('input', renderMartsSidebar);
-    document.getElementById('btnAddItemToMart').addEventListener('click', openItemPicker);
+    document.getElementById('btnAddItemToMart').addEventListener('click', () => openItemPicker(null));
     document.getElementById('btnCloseItemPicker').addEventListener('click', () => {
       document.getElementById('itemPickerModal').classList.add('hidden');
     });
@@ -2252,10 +2268,53 @@
     document.getElementById('megaStatusFilter')?.addEventListener('change', renderMegas);
   }
 
-  // ==================== INTERACTIVE WORLD MAP (TRAINERS & ITEMS) ====================
+  // ==================== INTERACTIVE WORLD MAP (POLYGON-STYLE: LOCATIONS, ITEMS, TRAINERS & NPCS) ====================
   let mapMode = 'select'; // 'select' | 'place-trainer' | 'place-item'
   let mapPan = { x: 40, y: 0, scale: 1 };
-  let selectedMapPin = null; // { kind: 'trainer' | 'item', id: string }
+  let selectedMapPin = null; // { kind, id }
+
+  const STATIC_WORLD_PINS = [
+    // Pokémon Centers
+    { id: 'pc-viridian', kind: 'pokecenter', icon: '🏥', name: 'Viridian Pokémon Center', location: 'Viridian City', x: 22, y: 65, desc: 'Heal party & access PC' },
+    { id: 'pc-pewter', kind: 'pokecenter', icon: '🏥', name: 'Pewter Pokémon Center', location: 'Pewter City', x: 24, y: 33, desc: 'Heal party & access PC' },
+    { id: 'pc-cerulean', kind: 'pokecenter', icon: '🏥', name: 'Cerulean Pokémon Center', location: 'Cerulean City', x: 62, y: 28, desc: 'Heal party & access PC' },
+    { id: 'pc-vermilion', kind: 'pokecenter', icon: '🏥', name: 'Vermilion Pokémon Center', location: 'Vermilion City', x: 62, y: 65, desc: 'Heal party & access PC' },
+    { id: 'pc-celadon', kind: 'pokecenter', icon: '🏥', name: 'Celadon Pokémon Center', location: 'Celadon City', x: 49, y: 48, desc: 'Heal party & access PC' },
+    { id: 'pc-fuchsia', kind: 'pokecenter', icon: '🏥', name: 'Fuchsia Pokémon Center', location: 'Fuchsia City', x: 58, y: 81, desc: 'Heal party & access PC' },
+    { id: 'pc-cinnabar', kind: 'pokecenter', icon: '🏥', name: 'Cinnabar Pokémon Center', location: 'Cinnabar Island', x: 24, y: 94, desc: 'Heal party & access PC' },
+    // Gyms
+    { id: 'gym-pewter', kind: 'gym', icon: '🏟️', name: 'Pewter City Gym (Rock)', location: 'Pewter City', x: 20, y: 31, desc: 'Boulder Badge' },
+    { id: 'gym-cerulean', kind: 'gym', icon: '🏟️', name: 'Cerulean City Gym (Water)', location: 'Cerulean City', x: 66, y: 26, desc: 'Cascade Badge' },
+    { id: 'gym-vermilion', kind: 'gym', icon: '🏟️', name: 'Vermilion City Gym (Electric)', location: 'Vermilion City', x: 66, y: 63, desc: 'Thunder Badge' },
+    { id: 'gym-celadon', kind: 'gym', icon: '🏟️', name: 'Celadon City Gym (Grass)', location: 'Celadon City', x: 45, y: 46, desc: 'Rainbow Badge' },
+    { id: 'gym-fuchsia', kind: 'gym', icon: '🏟️', name: 'Fuchsia City Gym (Poison)', location: 'Fuchsia City', x: 54, y: 79, desc: 'Soul Badge' },
+    { id: 'gym-saffron', kind: 'gym', icon: '🏟️', name: 'Saffron City Gym (Psychic)', location: 'Saffron City', x: 66, y: 46, desc: 'Marsh Badge' },
+    { id: 'gym-cinnabar', kind: 'gym', icon: '🏟️', name: 'Cinnabar Island Gym (Fire)', location: 'Cinnabar Island', x: 20, y: 92, desc: 'Volcano Badge' },
+    { id: 'gym-viridian', kind: 'gym', icon: '🏟️', name: 'Viridian City Gym (Ground)', location: 'Viridian City', x: 20, y: 63, desc: 'Earth Badge' },
+    // Misc Locations
+    { id: 'misc-mtmoon', kind: 'misc', icon: '📍', name: 'Mt. Moon Entrance', location: 'Route 3 / 4', x: 47, y: 26, desc: 'Fossils & Moon Stones' },
+    { id: 'misc-silph', kind: 'misc', icon: '📍', name: 'Silph Co. HQ', location: 'Saffron City', x: 64, y: 48, desc: 'Team Rocket Takeover / Master Ball' },
+    { id: 'misc-safari', kind: 'misc', icon: '📍', name: 'Safari Zone', location: 'Fuchsia City', x: 56, y: 74, desc: 'Pseudo-Legendaries & Rare Spawns' },
+    { id: 'misc-tower', kind: 'misc', icon: '📍', name: 'Pokémon Tower', location: 'Lavender Town', x: 87, y: 46, desc: 'Rescued Gramps (Mr. Fuji) & Ghosts' },
+    { id: 'misc-powerplant', kind: 'misc', icon: '📍', name: 'Power Plant', location: 'Route 10', x: 88, y: 27, desc: 'Zapdos & Electric Spawns' },
+    { id: 'misc-ceruleancave', kind: 'misc', icon: '📍', name: 'Cerulean Cave', location: 'Cerulean City', x: 59, y: 18, desc: 'Mewtwo & Post-Game Dungeon' },
+    // NPCs
+    { id: 'npc-oak', kind: 'npc', icon: '💬', name: 'Professor Oak', location: "Pallet Town (Oak's Lab)", x: 24, y: 80, desc: 'Gives Starter Pokémon & Pokédex' },
+    { id: 'npc-gramps', kind: 'npc', icon: '💬', name: 'Rescued Gramps (Mr. Fuji)', location: 'Lavender Town', x: 83, y: 48, desc: 'Gives Key Stone (Mega Ring) after rescue' },
+    { id: 'npc-bill', kind: 'npc', icon: '💬', name: 'Bill (Sea Cottage)', location: 'Route 25', x: 74, y: 15, desc: 'S.S. Anne Ticket & Eevee Fan' },
+    { id: 'npc-movedeleter', kind: 'npc', icon: '💬', name: 'Move Deleter & Reminder', location: 'Fuchsia City', x: 60, y: 79, desc: 'Relearn & delete moves' },
+    // TMs & HMs
+    { id: 'tm-hm01', kind: 'tm', icon: '💿', name: 'HM01 (Cut)', location: 'S.S. Anne Captain', x: 68, y: 67, desc: 'Cut trees' },
+    { id: 'tm-hm02', kind: 'tm', icon: '💿', name: 'HM02 (Fly)', location: 'Route 16 House', x: 36, y: 46, desc: 'Fast travel' },
+    { id: 'tm-hm03', kind: 'tm', icon: '💿', name: 'HM03 (Surf)', location: 'Safari Zone Secret House', x: 54, y: 72, desc: 'Surf on water' },
+    { id: 'tm-tm26', kind: 'tm', icon: '💿', name: 'TM26 (Earthquake)', location: 'Silph Co. / Viridian Gym', x: 61, y: 49, desc: '100 Power Ground TM' }
+  ];
+
+  function getActiveWmapFilters() {
+    const set = new Set();
+    document.querySelectorAll('.wmap-cat-chk:checked').forEach(c => set.add(c.value));
+    return set;
+  }
 
   function applyWorldMapTransform() {
     const surf = document.getElementById('worldMapSurface');
@@ -2270,7 +2329,6 @@
     const surf = document.getElementById('worldMapSurface');
     if (!surf) return;
 
-    // Render authentic Kanto Overworld 2x4 tile map
     surf.innerHTML = '';
     for (let x = 0; x < 2; x++) {
       for (let y = 0; y < 4; y++) {
@@ -2284,14 +2342,67 @@
       }
     }
 
+    const filters = getActiveWmapFilters();
+    const q = (document.getElementById('wmapSearchInput')?.value || '').toLowerCase().trim();
+    const matchesQ = (name, loc) => !q || (name || '').toLowerCase().includes(q) || (loc || '').toLowerCase().includes(q);
+
+    // 1. Static Locations, NPCs, TMs
+    STATIC_WORLD_PINS.forEach(sp => {
+      if (!filters.has(sp.kind) || !matchesQ(sp.name, sp.location)) return;
+      const pin = document.createElement('button');
+      const isAct = selectedMapPin?.kind === sp.kind && selectedMapPin.id === sp.id;
+      pin.className = `wmap-pin ${sp.kind} ${isAct ? 'active' : ''}`;
+      pin.style.left = `${sp.x}%`;
+      pin.style.top = `${sp.y}%`;
+      pin.title = `${sp.name} (${sp.location})`;
+      pin.textContent = sp.icon;
+      pin.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectedMapPin = { kind: sp.kind, id: sp.id };
+        renderWorldMap();
+        renderWorldMapInspector();
+      });
+      surf.appendChild(pin);
+    });
+
+    // 2. Poké Marts
+    if (filters.has('mart')) {
+      (state.marts || []).forEach((m, i) => {
+        if (!matchesQ(m.name, m.location)) return;
+        const coords = [
+          [24, 61], [23, 30], [63, 25], [63, 62], [86, 44],
+          [47, 45], [56, 77], [65, 45], [23, 91], [13, 14], [49, 44]
+        ][i % 11];
+        const pin = document.createElement('button');
+        const isAct = selectedMapPin?.kind === 'mart' && selectedMapPin.id === m.id;
+        pin.className = `wmap-pin mart ${isAct ? 'active' : ''}`;
+        pin.style.left = `${m.x ?? coords[0]}%`;
+        pin.style.top = `${m.y ?? coords[1]}%`;
+        pin.title = `${m.name} (${m.items.length} items)`;
+        pin.textContent = '🛒';
+        pin.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectedMapPin = { kind: 'mart', id: m.id };
+          selectedMartId = m.id;
+          renderWorldMap();
+          renderWorldMapInspector();
+        });
+        surf.appendChild(pin);
+      });
+    }
+
+    // 3. Trainers & Gym Leaders
     (state.trainers || []).forEach(t => {
+      const isBoss = t.category === 'Gym Leaders' || t.category === 'Elite Four';
+      const catKey = isBoss ? 'gymleader' : 'trainer';
+      if (!filters.has(catKey) || !matchesQ(t.name, t.location)) return;
       const pin = document.createElement('button');
       const isAct = selectedMapPin?.kind === 'trainer' && selectedMapPin.id === t.id;
-      pin.className = `wmap-pin trainer ${isAct ? 'active' : ''}`;
+      pin.className = `wmap-pin ${catKey} ${isAct ? 'active' : ''}`;
       pin.style.left = `${t.x ?? 50}%`;
       pin.style.top = `${t.y ?? 50}%`;
       pin.title = `${t.name} (${t.location})`;
-      pin.textContent = '⚔️';
+      pin.textContent = isBoss ? '🏆' : '⚔️';
       pin.addEventListener('click', (e) => {
         e.stopPropagation();
         selectedMapPin = { kind: 'trainer', id: t.id };
@@ -2302,14 +2413,18 @@
       surf.appendChild(pin);
     });
 
+    // 4. Overworld Items / TMs
     (state.mapItems || []).forEach(it => {
+      const isTm = (it.itemName || '').startsWith('TM') || (it.itemName || '').startsWith('HM');
+      const catKey = isTm ? 'tm' : 'item';
+      if (!filters.has(catKey) || !matchesQ(it.itemName, it.location)) return;
       const pin = document.createElement('button');
       const isAct = selectedMapPin?.kind === 'item' && selectedMapPin.id === it.id;
-      pin.className = `wmap-pin item ${isAct ? 'active' : ''}`;
+      pin.className = `wmap-pin ${catKey} ${isAct ? 'active' : ''}`;
       pin.style.left = `${it.x ?? 50}%`;
       pin.style.top = `${it.y ?? 50}%`;
       pin.title = `${it.itemName} (${it.location})`;
-      pin.textContent = '🎁';
+      pin.textContent = isTm ? '💿' : '🎁';
       pin.addEventListener('click', (e) => {
         e.stopPropagation();
         selectedMapPin = { kind: 'item', id: it.id };
@@ -2439,8 +2554,6 @@
         selectedMapPin = null;
         return renderWorldMapInspector();
       }
-      const allItemNames = (window.FIRERED_ITEMS || []).map(x => x.name);
-      if (!allItemNames.includes(it.itemName)) allItemNames.unshift(it.itemName);
 
       el.innerHTML = `
         <div class="zone-editor-header">
@@ -2452,10 +2565,11 @@
         </div>
         <div class="collab-body">
           <div class="form-group">
-            <label>Item (includes all Mega Stones &amp; TMs)</label>
-            <select id="mapItemNameSelect">
-              ${allItemNames.map(n => `<option value="${n}" ${n === it.itemName ? 'selected' : ''}>${n}</option>`).join('')}
-            </select>
+            <label>Selected Item (All 2,200+ Pokémon Items, TMs, HMs &amp; Mega Stones)</label>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <input id="mapItemNameReadonly" type="text" readonly value="${it.itemName}" style="flex:1;" />
+              <button id="btnChangeMapItem" class="btn btn-sm btn-primary" style="white-space:nowrap;">🔍 Change Item</button>
+            </div>
           </div>
           <div class="form-group">
             <label>Location Label</label>
@@ -2475,11 +2589,14 @@
         </div>
       `;
 
-      document.getElementById('mapItemNameSelect').addEventListener('change', (e) => {
-        it.itemName = e.target.value;
-        saveState();
-        renderWorldMap();
-        renderWorldMapInspector();
+      document.getElementById('btnChangeMapItem').addEventListener('click', () => {
+        openItemPicker((picked) => {
+          it.itemName = picked.name;
+          saveState();
+          renderWorldMap();
+          renderWorldMapInspector();
+          showToast(`Changed item to ${picked.name}`);
+        });
       });
       document.getElementById('mapItemLocInput').addEventListener('change', (e) => {
         it.location = e.target.value.trim() || 'Kanto';
@@ -2501,10 +2618,61 @@
         renderWorldMap();
         renderWorldMapInspector();
       });
+      return;
+    }
+
+    if (selectedMapPin.kind === 'mart') {
+      const m = (state.marts || []).find(x => x.id === selectedMapPin.id);
+      if (!m) return;
+      el.innerHTML = `
+        <div class="zone-editor-header">
+          <div>
+            <h2>🛒 ${m.name}</h2>
+            <div class="muted">${m.location} • ${m.items.length} items for sale</div>
+          </div>
+          <button id="btnMapOpenMart" class="btn btn-sm btn-primary">Edit Mart Inventory →</button>
+        </div>
+        <div class="collab-body">
+          ${m.items.map(it => `<div class="collab-box" style="display:flex;justify-content:space-between;"><span>${it.name}</span><strong style="color:var(--gold);">₽${it.price}</strong></div>`).join('')}
+        </div>
+      `;
+      document.getElementById('btnMapOpenMart').addEventListener('click', () => {
+        selectedMartId = m.id;
+        renderMartsSidebar();
+        renderMartEditor();
+        document.querySelector('.tab-btn[data-tab="marts"]').click();
+      });
+      return;
+    }
+
+    const sp = STATIC_WORLD_PINS.find(x => x.id === selectedMapPin.id);
+    if (sp) {
+      el.innerHTML = `
+        <div class="zone-editor-header">
+          <div>
+            <h2>${sp.icon} ${sp.name}</h2>
+            <div class="muted">${sp.location}</div>
+          </div>
+        </div>
+        <div class="collab-box">${sp.desc}</div>
+      `;
     }
   }
 
   function initWorldMap() {
+    document.getElementById('wmapSearchInput')?.addEventListener('input', renderWorldMap);
+    document.querySelectorAll('.wmap-cat-chk').forEach(chk => {
+      chk.addEventListener('change', renderWorldMap);
+    });
+    document.getElementById('btnWmapShowAll')?.addEventListener('click', () => {
+      document.querySelectorAll('.wmap-cat-chk').forEach(c => { c.checked = true; });
+      renderWorldMap();
+    });
+    document.getElementById('btnWmapHideAll')?.addEventListener('click', () => {
+      document.querySelectorAll('.wmap-cat-chk').forEach(c => { c.checked = false; });
+      renderWorldMap();
+    });
+
     const vp = document.getElementById('worldMapViewport');
     const surf = document.getElementById('worldMapSurface');
     if (!vp || !surf) return;
