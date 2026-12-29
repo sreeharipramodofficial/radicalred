@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pokémon Radical Red — Game Designer Platform</title>
-  <link rel="stylesheet" href="styles.css?v=rr9" />
+  <link rel="stylesheet" href="styles.css?v=rr10" />
 </head>
 <body>
   <div class="app-shell">
@@ -94,10 +94,21 @@
       <section id="tab-starters" class="tab-panel active">
         <div class="panel-header">
           <div>
-            <h2>Starter Pokémon Selection</h2>
-            <p>Choose which Pokémon Professor Oak offers at the start of <strong>Radical Red</strong>. Pick from any of the 1,083 Pokémon.</p>
+            <h2>Starter Pokémon Selection (All 9 Regions)</h2>
+            <p>Customize the 3 starters for each region in <strong>Radical Red 4.1</strong> (Kanto through Paldea).</p>
           </div>
-          <div class="panel-actions">
+          <div class="panel-actions" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select id="starterRegionSelect" style="width:auto;min-width:190px;">
+              <option value="kanto">Kanto Starters (Default)</option>
+              <option value="johto">Johto Starters</option>
+              <option value="hoenn">Hoenn Starters</option>
+              <option value="sinnoh">Sinnoh Starters</option>
+              <option value="unova">Unova Starters</option>
+              <option value="kalos">Kalos Starters</option>
+              <option value="alola">Alola Starters</option>
+              <option value="galar">Galar Starters</option>
+              <option value="paldea">Paldea Starters</option>
+            </select>
             <button id="btnAddStarterSlot" class="btn btn-primary">+ Add Starter Slot</button>
           </div>
         </div>
@@ -722,12 +733,12 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden"></div>
 
-  <script src="data/pokemon_1025.js?v=rr9"></script>
-  <script src="data/firered_locations.js?v=rr9"></script>
-  <script src="data/firered_trainers_marts.js?v=rr9"></script>
-  <script src="data/firered_items_all.js?v=rr9"></script>
-  <script src="data/firered_moves.js?v=rr9"></script>
-  <script src="data/firered_megas.js?v=rr9"></script>
-  <script src="app.js?v=rr9"></script>
+  <script src="data/pokemon_1025.js?v=rr10"></script>
+  <script src="data/firered_locations.js?v=rr10"></script>
+  <script src="data/firered_trainers_marts.js?v=rr10"></script>
+  <script src="data/firered_items_all.js?v=rr10"></script>
+  <script src="data/firered_moves.js?v=rr10"></script>
+  <script src="data/firered_megas.js?v=rr10"></script>
+  <script src="app.js?v=rr10"></script>
 </body>
 </html>

@@ -1,8 +1,9 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'radical_red_config_v7';
+  const STORAGE_KEY = 'radical_red_config_v8';
   const COLLAB_NAME_KEY = 'firered_origins_collab_name';
+  let selectedStarterRegion = 'kanto';
   const POKEMON_LIST = window.POKEMON_1025 || [];
   const POKEMON_BY_NUM = new Map();
   const POKEMON_BY_ID = new Map();
@@ -68,13 +69,22 @@
   // Picker modal state
   let pickerMode = null; // { type: 'starter', index: number } | { type: 'add-starter' } | { type: 'zone', zoneId: string }
 
+  const DEFAULT_REGIONAL_STARTERS = {
+    kanto:  [{ num: 1, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 4, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 7, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }],
+    johto:  [{ num: 152, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 155, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 158, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }],
+    hoenn:  [{ num: 252, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 255, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 258, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }],
+    sinnoh: [{ num: 387, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 390, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 393, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }],
+    unova:  [{ num: 495, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 498, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 501, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }],
+    kalos:  [{ num: 650, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 653, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 656, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }],
+    alola:  [{ num: 722, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 725, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 728, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }],
+    galar:  [{ num: 810, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 813, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 816, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }],
+    paldea: [{ num: 906, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 909, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 912, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }]
+  };
+
   function buildDefaultState() {
     return {
-      starters: [
-        { num: 1, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 },
-        { num: 4, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 },
-        { num: 7, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }
-      ],
+      starters: JSON.parse(JSON.stringify(DEFAULT_REGIONAL_STARTERS.kanto)),
+      regionalStarters: JSON.parse(JSON.stringify(DEFAULT_REGIONAL_STARTERS)),
       shinyDenominator: 4096,
       shinyCharm: false,
       zones: (window.FIRERED_LOCATIONS || []).map(z => ({
@@ -187,6 +197,10 @@
       ...(parsed.learnsets && typeof parsed.learnsets === 'object' ? parsed.learnsets : {})
     };
 
+    if (!parsed.regionalStarters || typeof parsed.regionalStarters !== 'object') {
+      parsed.regionalStarters = JSON.parse(JSON.stringify(DEFAULT_REGIONAL_STARTERS));
+      parsed.regionalStarters.kanto = parsed.starters;
+    }
     if (!Array.isArray(parsed.customMoves)) parsed.customMoves = [];
     if (!parsed.keyStoneSource) parsed.keyStoneSource = 'lavender-gramps';
     if (!Array.isArray(parsed.enabledMegas)) parsed.enabledMegas = def.enabledMegas;
@@ -218,7 +232,7 @@
 
   function buildActiveSectionPatch() {
     if (activeTabName === 'starters') {
-      return { patch: { starters: state.starters }, note: 'updated Starters' };
+      return { patch: { starters: state.starters, regionalStarters: state.regionalStarters }, note: `updated ${selectedStarterRegion} Starters` };
     }
     if (activeTabName === 'shiny') {
       return { patch: { shinyDenominator: state.shinyDenominator, shinyCharm: state.shinyCharm }, note: `set Shiny Odds 1/${state.shinyDenominator}` };
@@ -580,9 +594,19 @@
           name: p ? p.name : 'Unknown',
           spriteId: p ? p.spriteId : '',
           level: s.level,
+          ability: s.ability || '',
           genderProbability: { mode: g.mode, malePercent: g.male, femalePercent: g.female }
         };
       }),
+      regionalStarters: Object.fromEntries(
+        Object.entries(state.regionalStarters || {}).map(([reg, arr]) => [
+          reg,
+          (arr || []).map((s, idx) => {
+            const p = POKEMON_MAP.get(s.num);
+            return { slot: idx + 1, num: s.num, name: p ? p.name : 'Unknown', level: s.level, ability: s.ability || '' };
+          })
+        ])
+      ),
       zones: state.zones.map(z => {
         const totalW = z.encounters.reduce((acc, e) => acc + (Number(e.weight) || 0), 0);
         return {
@@ -759,12 +783,24 @@
     reader.readAsText(file);
   }
 
-  // ==================== TAB 1: STARTERS ====================
+  // ==================== TAB 1: STARTERS (ALL 9 REGIONS) ====================
+  function getActiveStartersList() {
+    if (!state.regionalStarters) state.regionalStarters = JSON.parse(JSON.stringify(DEFAULT_REGIONAL_STARTERS));
+    if (!state.regionalStarters[selectedStarterRegion]) {
+      state.regionalStarters[selectedStarterRegion] = JSON.parse(JSON.stringify(DEFAULT_REGIONAL_STARTERS[selectedStarterRegion] || DEFAULT_REGIONAL_STARTERS.kanto));
+    }
+    if (selectedStarterRegion === 'kanto') state.starters = state.regionalStarters.kanto;
+    return state.regionalStarters[selectedStarterRegion];
+  }
+
   function renderStarters() {
+    const sel = document.getElementById('starterRegionSelect');
+    if (sel) sel.value = selectedStarterRegion;
     const grid = document.getElementById('startersGrid');
     grid.innerHTML = '';
 
-    state.starters.forEach((slot, idx) => {
+    const activeList = getActiveStartersList();
+    activeList.forEach((slot, idx) => {
       const p = POKEMON_MAP.get(slot.num) || POKEMON_LIST[0];
       const isShiny = globalShiny || slot.shinyPreview;
       const bst = Object.values(p.baseStats || {}).reduce((a, b) => a + b, 0);
@@ -773,7 +809,7 @@
       card.className = 'starter-card';
       card.innerHTML = `
         <span class="starter-slot-label">Starter #${idx + 1}</span>
-        ${state.starters.length > 1 ? `<button class="starter-remove-btn" title="Remove slot">✕</button>` : ''}
+        ${activeList.length > 1 ? `<button class="starter-remove-btn" title="Remove slot">✕</button>` : ''}
         <div class="starter-pedestal">
           ${spriteImgHtml(p, isShiny, false)}
         </div>
@@ -804,7 +840,7 @@
       const removeBtn = card.querySelector('.starter-remove-btn');
       if (removeBtn) {
         removeBtn.addEventListener('click', () => {
-          state.starters.splice(idx, 1);
+          activeList.splice(idx, 1);
           saveState();
           renderStarters();
         });
@@ -827,6 +863,11 @@
       grid.appendChild(card);
     });
   }
+
+  document.getElementById('starterRegionSelect')?.addEventListener('change', (e) => {
+    selectedStarterRegion = e.target.value;
+    renderStarters();
+  });
 
   document.getElementById('btnAddStarterSlot').addEventListener('click', () => {
     openPicker({ type: 'add-starter' }, 'Add New Starter Slot', 'Pick any Pokémon to add as an extra starter option');
@@ -1450,16 +1491,18 @@
         if (!pickerMode) return;
         const k = monKey(p);
         if (pickerMode.type === 'starter') {
-          state.starters[pickerMode.index].num = k;
+          const activeList = getActiveStartersList();
+          activeList[pickerMode.index].num = k;
           saveState();
           renderStarters();
-          showToast(`Starter #${pickerMode.index + 1} set to ${p.name}`);
+          showToast(`${selectedStarterRegion.toUpperCase()} Starter #${pickerMode.index + 1} set to ${p.name}`);
           closePicker();
         } else if (pickerMode.type === 'add-starter') {
-          state.starters.push({ num: k, level: 5, shinyPreview: false });
+          const activeList = getActiveStartersList();
+          activeList.push({ num: k, level: 5, shinyPreview: false });
           saveState();
           renderStarters();
-          showToast(`Added ${p.name} as Starter #${state.starters.length}`);
+          showToast(`Added ${p.name} as ${selectedStarterRegion.toUpperCase()} Starter #${activeList.length}`);
           closePicker();
         } else if (pickerMode.type === 'zone') {
           const zone = state.zones.find(z => z.id === pickerMode.zoneId);

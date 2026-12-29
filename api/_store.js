@@ -41,7 +41,7 @@ function mergeSection(current, patch) {
   if (!current) return patch;
   const out = { ...current };
 
-  for (const key of ['starters', 'shinyDenominator', 'shinyCharm', 'customMoves', 'keyStoneSource', 'enabledMegas']) {
+  for (const key of ['starters', 'regionalStarters', 'shinyDenominator', 'shinyCharm', 'customMoves', 'keyStoneSource', 'enabledMegas']) {
     if (key in patch) out[key] = patch[key];
   }
 

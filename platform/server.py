@@ -45,7 +45,7 @@ def merge_section(current: dict, patch: dict) -> dict:
         return patch
 
     out = dict(current)
-    for key in ("starters", "shinyDenominator", "shinyCharm", "customMoves", "keyStoneSource", "enabledMegas"):
+    for key in ("starters", "regionalStarters", "shinyDenominator", "shinyCharm", "customMoves", "keyStoneSource", "enabledMegas"):
         if key in patch:
             out[key] = patch[key]
 

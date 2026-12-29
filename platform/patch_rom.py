@@ -101,41 +101,53 @@ def replace_fixed_len_gen3(data: bytearray, start: int, end: int, old_str: str, 
 def load_rom_species_map(data: bytes) -> dict[str, int]:
     base = 0x7238B4
     name_to_id = {}
-    for i in range(1, 940):
+    for i in range(1, 938):
         name = gen3_dec(data[base + i * 11 : base + (i + 1) * 11]).strip()
-        if name and not all(c == "?" for c in name):
-            key = "".join(c.lower() for c in name if c.isalnum())
-            name_to_id.setdefault(key, i)
+        if not name or name.startswith("TEMP") or name.startswith("M ") or "?" in name or "Egg" in name:
+            continue
+        key = "".join(c.lower() for c in name if c.isalnum())
+        name_to_id.setdefault(key, i)
     return name_to_id
 
 
-def resolve_species(name_to_id: dict[str, int], name: str, fallback_num: int) -> int:
+def resolve_species(name_to_id: dict[str, int], name: str, fallback_num=None) -> int | None:
     key = "".join(c.lower() for c in name if c.isalnum())
     if key in name_to_id:
         return name_to_id[key]
-    return fallback_num
+    # Try base species name if regional form (e.g. "Voltorb-Hisui" -> "voltorb")
+    if "-" in name:
+        base_key = "".join(c.lower() for c in name.split("-")[0] if c.isalnum())
+        if base_key in name_to_id:
+            return name_to_id[base_key]
+    return None
 
 
 def build_12_slots(encounters: list[dict], name_to_id: dict[str, int]):
-    total_w = sum(max(1, e.get("weight", 1)) for e in encounters)
-    # Assign each of the 12 slots to encounters proportionally by weight
     targets = []
+    skipped = []
     for e in encounters:
-        sp = resolve_species(name_to_id, e["name"], e["num"])
-        share = (max(1, e.get("weight", 1)) / total_w) * 100.0
+        sp = resolve_species(name_to_id, e["name"], e.get("num"))
+        if sp is None:
+            skipped.append(e["name"])
+            continue
         targets.append({
             "sp": sp,
             "minLv": max(1, min(100, int(e.get("minLv", 5)))),
             "maxLv": max(1, min(100, int(e.get("maxLv", 10)))),
-            "rem": share,
+            "w": max(1, e.get("weight", 1)),
         })
+    if not targets:
+        return [], skipped
+    total_w = sum(t["w"] for t in targets)
+    for t in targets:
+        t["rem"] = (t["w"] / total_w) * 100.0
 
     slots = []
     for sw in SLOT_WEIGHTS:
         best = max(targets, key=lambda t: t["rem"])
         best["rem"] -= sw
         slots.append((best["minLv"], best["maxLv"], best["sp"]))
-    return slots
+    return slots, skipped
 
 
 def main():
@@ -179,12 +191,16 @@ def main():
         headers[(mg, mn)] = land
 
     patched_zones = 0
+    all_skipped = set()
     for zone in cfg.get("zones", []):
         zid = zone.get("id")
         encs = zone.get("encounters", [])
         if zid not in ZONE_TO_MAPS or not encs:
             continue
-        slots = build_12_slots(encs, name_to_id)
+        slots, skipped = build_12_slots(encs, name_to_id)
+        all_skipped.update(skipped)
+        if not slots:
+            continue
         for map_key in ZONE_TO_MAPS[zid]:
             land_ptr = headers.get(map_key, 0)
             if 0x08000000 <= land_ptr < 0x09000000:
@@ -197,6 +213,53 @@ def main():
                     patched_zones += 1
 
     print(f"Patched {patched_zones} wild grass/cave map tables.")
+    if all_skipped:
+        print(f"Skipped {len(all_skipped)} species not in base GBA ROM: {sorted(all_skipped)}")
+
+    # 3. Patch Gym Leaders & Elite Four in gTrainers (0x23eaf0)
+    trainer_id_map = {
+        "brock": 413,
+        "misty": 414,
+        "lt-surge": 415,
+        "erika": 416,
+        "koga": 417,
+        "blaine": 418,
+        "sabrina": 419,
+        "giovanni-gym": 349,
+        "e4-lorelei": 409,
+        "e4-bruno": 410,
+        "e4-agatha": 411,
+        "e4-lance": 412,
+    }
+    free_cursor = 0x91EF70
+    patched_trainers = 0
+    for tr in cfg.get("trainers", []):
+        tid = trainer_id_map.get(tr.get("id"))
+        if not tid:
+            continue
+        valid_party = []
+        for mon in tr.get("party", []):
+            # Resolve by name or fallback lookup from 1025 map
+            mname = mon.get("name", "")
+            sp = resolve_species(name_to_id, mname, mon.get("num"))
+            if sp is None and isinstance(mon.get("num"), int) and 1 <= mon["num"] <= 251:
+                sp = mon["num"]
+            if sp is not None:
+                valid_party.append((max(1, min(100, int(mon.get("level", 10)))), sp))
+        if not valid_party:
+            continue
+        # Write TrainerMonNoItemDefaultMoves (flags=0, 8 bytes per mon) into free space
+        party_off = free_cursor
+        for lv, sp in valid_party:
+            struct.pack_into("<HHHH", data, free_cursor, 50, lv, sp, 0)
+            free_cursor += 8
+        t_off = 0x23EAF0 + tid * 40
+        data[t_off] = 0x00  # flags = 0 (NoItemDefaultMoves)
+        data[t_off + 32] = len(valid_party)
+        struct.pack_into("<I", data, t_off + 36, 0x08000000 + party_off)
+        patched_trainers += 1
+
+    print(f"Patched {patched_trainers} Gym Leader / Elite Four trainer parties.")
     ROM_OUT.write_bytes(data)
     print(f"Saved playable ROM: {ROM_OUT}")
 
