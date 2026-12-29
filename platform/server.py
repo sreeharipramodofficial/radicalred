@@ -13,8 +13,6 @@ PROJECT_FILE = BASE_DIR / "shared_project.json"
 LOCK = threading.Lock()
 CLIENTS = {}  # name -> { lastSeen, section }
 ACTIVITY = []  # recent edit strings
-MMO_PLAYERS = {}  # pid -> player dict
-MMO_BATTLES = {}  # bid -> battle dict
 
 
 def get_local_ip() -> str:
@@ -99,20 +97,6 @@ class CollabHandler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urlparse(self.path)
-        if parsed.path == "/api/mmo":
-            with LOCK:
-                now = time.time()
-                for k in list(MMO_PLAYERS.keys()):
-                    if now - MMO_PLAYERS[k].get("lastSeen", 0) > 30:
-                        del MMO_PLAYERS[k]
-                qs = urlparse(self.path).query
-                my_id = ""
-                for part in qs.split("&"):
-                    if part.startswith("id="):
-                        my_id = part[3:]
-                my_battles = [b for b in MMO_BATTLES.values() if b["p1"]["id"] == my_id or b["p2"]["id"] == my_id]
-                self._send_json({"cloudEnabled": True, "players": list(MMO_PLAYERS.values()), "battles": my_battles})
-            return
         if parsed.path == "/api/state":
             with LOCK:
                 proj = load_project()
@@ -141,36 +125,6 @@ class CollabHandler(SimpleHTTPRequestHandler):
             payload = json.loads(raw.decode("utf-8"))
         except Exception:
             self._send_json({"error": "Invalid JSON"}, 400)
-            return
-
-        if parsed.path == "/api/mmo":
-            action = payload.get("action", "sync")
-            pid = str(payload.get("id", ""))[:40]
-            now = time.time()
-            with LOCK:
-                for k in list(MMO_PLAYERS.keys()):
-                    if now - MMO_PLAYERS[k].get("lastSeen", 0) > 30:
-                        del MMO_PLAYERS[k]
-                if action == "sync" and pid:
-                    prev = MMO_PLAYERS.get(pid, {})
-                    MMO_PLAYERS[pid] = {
-                        "id": pid,
-                        "name": str(payload.get("name") or prev.get("name") or "Red")[:20],
-                        "avatar": "green" if payload.get("avatar") == "green" else "red",
-                        "x": payload.get("x", prev.get("x", 15)),
-                        "y": payload.get("y", prev.get("y", 67)),
-                        "dir": payload.get("dir", prev.get("dir", "down")),
-                        "zoneName": str(payload.get("zoneName") or prev.get("zoneName") or "Pallet Town")[:40],
-                        "party": (payload.get("party") or prev.get("party") or [])[:6],
-                        "lastSeen": now,
-                    }
-                    my_battles = [b for b in MMO_BATTLES.values() if b["p1"]["id"] == pid or b["p2"]["id"] == pid]
-                    self._send_json({"cloudEnabled": True, "players": list(MMO_PLAYERS.values()), "battles": my_battles})
-                elif action == "leave" and pid:
-                    MMO_PLAYERS.pop(pid, None)
-                    self._send_json({"ok": True})
-                else:
-                    self._send_json({"cloudEnabled": True, "players": list(MMO_PLAYERS.values()), "battles": []})
             return
 
         if parsed.path == "/api/heartbeat":
