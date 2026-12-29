@@ -523,11 +523,12 @@ body {
   position: absolute;
   top: 0;
   left: 0;
-  width: 512px;
-  height: 1024px;
+  width: 1024px;
+  height: 800px;
   transform-origin: 0 0;
-  background: #0b221a;
+  background: #000;
   image-rendering: pixelated;
+  overflow: hidden;
 }
 .wmap-tile {
   position: absolute;

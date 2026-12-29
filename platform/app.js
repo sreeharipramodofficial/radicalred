@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'radical_red_config_v6';
+  const STORAGE_KEY = 'radical_red_config_v7';
   const COLLAB_NAME_KEY = 'firered_origins_collab_name';
   const POKEMON_LIST = window.POKEMON_1025 || [];
   const POKEMON_BY_NUM = new Map();
@@ -2270,44 +2270,45 @@
 
   // ==================== INTERACTIVE WORLD MAP (POLYGON-STYLE: LOCATIONS, ITEMS, TRAINERS & NPCS) ====================
   let mapMode = 'select'; // 'select' | 'place-trainer' | 'place-item'
-  let mapPan = { x: 40, y: 0, scale: 1 };
+  let mapPan = { x: 0, y: 0, scale: 0.72 };
   let selectedMapPin = null; // { kind, id }
 
   const STATIC_WORLD_PINS = [
     // Pokémon Centers
-    { id: 'pc-viridian', kind: 'pokecenter', icon: '🏥', name: 'Viridian Pokémon Center', location: 'Viridian City', x: 22, y: 65, desc: 'Heal party & access PC' },
-    { id: 'pc-pewter', kind: 'pokecenter', icon: '🏥', name: 'Pewter Pokémon Center', location: 'Pewter City', x: 24, y: 33, desc: 'Heal party & access PC' },
-    { id: 'pc-cerulean', kind: 'pokecenter', icon: '🏥', name: 'Cerulean Pokémon Center', location: 'Cerulean City', x: 62, y: 28, desc: 'Heal party & access PC' },
-    { id: 'pc-vermilion', kind: 'pokecenter', icon: '🏥', name: 'Vermilion Pokémon Center', location: 'Vermilion City', x: 62, y: 65, desc: 'Heal party & access PC' },
-    { id: 'pc-celadon', kind: 'pokecenter', icon: '🏥', name: 'Celadon Pokémon Center', location: 'Celadon City', x: 49, y: 48, desc: 'Heal party & access PC' },
-    { id: 'pc-fuchsia', kind: 'pokecenter', icon: '🏥', name: 'Fuchsia Pokémon Center', location: 'Fuchsia City', x: 58, y: 81, desc: 'Heal party & access PC' },
-    { id: 'pc-cinnabar', kind: 'pokecenter', icon: '🏥', name: 'Cinnabar Pokémon Center', location: 'Cinnabar Island', x: 24, y: 94, desc: 'Heal party & access PC' },
+    { id: 'pc-viridian', kind: 'pokecenter', icon: '🏥', name: 'Viridian Pokémon Center', location: 'Viridian City', x: 14.5, y: 50, desc: 'Heal party & access PC' },
+    { id: 'pc-pewter', kind: 'pokecenter', icon: '🏥', name: 'Pewter Pokémon Center', location: 'Pewter City', x: 13.5, y: 20, desc: 'Heal party & access PC' },
+    { id: 'pc-cerulean', kind: 'pokecenter', icon: '🏥', name: 'Cerulean Pokémon Center', location: 'Cerulean City', x: 56.5, y: 15, desc: 'Heal party & access PC' },
+    { id: 'pc-vermilion', kind: 'pokecenter', icon: '🏥', name: 'Vermilion Pokémon Center', location: 'Vermilion City', x: 56, y: 52, desc: 'Heal party & access PC' },
+    { id: 'pc-celadon', kind: 'pokecenter', icon: '🏥', name: 'Celadon Pokémon Center', location: 'Celadon City', x: 44, y: 34, desc: 'Heal party & access PC' },
+    { id: 'pc-fuchsia', kind: 'pokecenter', icon: '🏥', name: 'Fuchsia Pokémon Center', location: 'Fuchsia City', x: 42, y: 80, desc: 'Heal party & access PC' },
+    { id: 'pc-cinnabar', kind: 'pokecenter', icon: '🏥', name: 'Cinnabar Pokémon Center', location: 'Cinnabar Island', x: 14, y: 96, desc: 'Heal party & access PC' },
     // Gyms
-    { id: 'gym-pewter', kind: 'gym', icon: '🏟️', name: 'Pewter City Gym (Rock)', location: 'Pewter City', x: 20, y: 31, desc: 'Boulder Badge' },
-    { id: 'gym-cerulean', kind: 'gym', icon: '🏟️', name: 'Cerulean City Gym (Water)', location: 'Cerulean City', x: 66, y: 26, desc: 'Cascade Badge' },
-    { id: 'gym-vermilion', kind: 'gym', icon: '🏟️', name: 'Vermilion City Gym (Electric)', location: 'Vermilion City', x: 66, y: 63, desc: 'Thunder Badge' },
-    { id: 'gym-celadon', kind: 'gym', icon: '🏟️', name: 'Celadon City Gym (Grass)', location: 'Celadon City', x: 45, y: 46, desc: 'Rainbow Badge' },
-    { id: 'gym-fuchsia', kind: 'gym', icon: '🏟️', name: 'Fuchsia City Gym (Poison)', location: 'Fuchsia City', x: 54, y: 79, desc: 'Soul Badge' },
-    { id: 'gym-saffron', kind: 'gym', icon: '🏟️', name: 'Saffron City Gym (Psychic)', location: 'Saffron City', x: 66, y: 46, desc: 'Marsh Badge' },
-    { id: 'gym-cinnabar', kind: 'gym', icon: '🏟️', name: 'Cinnabar Island Gym (Fire)', location: 'Cinnabar Island', x: 20, y: 92, desc: 'Volcano Badge' },
-    { id: 'gym-viridian', kind: 'gym', icon: '🏟️', name: 'Viridian City Gym (Ground)', location: 'Viridian City', x: 20, y: 63, desc: 'Earth Badge' },
+    { id: 'gym-pewter', kind: 'gym', icon: '🏟️', name: 'Pewter City Gym (Rock)', location: 'Pewter City', x: 13, y: 18, desc: 'Boulder Badge' },
+    { id: 'gym-cerulean', kind: 'gym', icon: '🏟️', name: 'Cerulean City Gym (Water)', location: 'Cerulean City', x: 58.5, y: 16, desc: 'Cascade Badge' },
+    { id: 'gym-vermilion', kind: 'gym', icon: '🏟️', name: 'Vermilion City Gym (Electric)', location: 'Vermilion City', x: 56, y: 55, desc: 'Thunder Badge' },
+    { id: 'gym-celadon', kind: 'gym', icon: '🏟️', name: 'Celadon City Gym (Grass)', location: 'Celadon City', x: 40, y: 37, desc: 'Rainbow Badge' },
+    { id: 'gym-fuchsia', kind: 'gym', icon: '🏟️', name: 'Fuchsia City Gym (Poison)', location: 'Fuchsia City', x: 40, y: 81, desc: 'Soul Badge' },
+    { id: 'gym-saffron', kind: 'gym', icon: '🏟️', name: 'Saffron City Gym (Psychic)', location: 'Saffron City', x: 59, y: 34, desc: 'Marsh Badge' },
+    { id: 'gym-cinnabar', kind: 'gym', icon: '🏟️', name: 'Cinnabar Island Gym (Fire)', location: 'Cinnabar Island', x: 15, y: 95, desc: 'Volcano Badge' },
+    { id: 'gym-viridian', kind: 'gym', icon: '🏟️', name: 'Viridian City Gym (Ground)', location: 'Viridian City', x: 16, y: 47, desc: 'Earth Badge' },
     // Misc Locations
-    { id: 'misc-mtmoon', kind: 'misc', icon: '📍', name: 'Mt. Moon Entrance', location: 'Route 3 / 4', x: 47, y: 26, desc: 'Fossils & Moon Stones' },
-    { id: 'misc-silph', kind: 'misc', icon: '📍', name: 'Silph Co. HQ', location: 'Saffron City', x: 64, y: 48, desc: 'Team Rocket Takeover / Master Ball' },
-    { id: 'misc-safari', kind: 'misc', icon: '📍', name: 'Safari Zone', location: 'Fuchsia City', x: 56, y: 74, desc: 'Pseudo-Legendaries & Rare Spawns' },
-    { id: 'misc-tower', kind: 'misc', icon: '📍', name: 'Pokémon Tower', location: 'Lavender Town', x: 87, y: 46, desc: 'Rescued Gramps (Mr. Fuji) & Ghosts' },
-    { id: 'misc-powerplant', kind: 'misc', icon: '📍', name: 'Power Plant', location: 'Route 10', x: 88, y: 27, desc: 'Zapdos & Electric Spawns' },
-    { id: 'misc-ceruleancave', kind: 'misc', icon: '📍', name: 'Cerulean Cave', location: 'Cerulean City', x: 59, y: 18, desc: 'Mewtwo & Post-Game Dungeon' },
+    { id: 'misc-mtmoon', kind: 'misc', icon: '📍', name: 'Mt. Moon Entrance', location: 'Route 3 / 4', x: 31, y: 16, desc: 'Fossils & Moon Stones' },
+    { id: 'misc-silph', kind: 'misc', icon: '📍', name: 'Silph Co. HQ', location: 'Saffron City', x: 57, y: 36, desc: 'Team Rocket Takeover / Master Ball' },
+    { id: 'misc-safari', kind: 'misc', icon: '📍', name: 'Safari Zone', location: 'Fuchsia City', x: 42, y: 75, desc: 'Pseudo-Legendaries & Rare Spawns' },
+    { id: 'misc-tower', kind: 'misc', icon: '📍', name: 'Pokémon Tower', location: 'Lavender Town', x: 78, y: 33, desc: 'Rescued Gramps (Mr. Fuji) & Ghosts' },
+    { id: 'misc-powerplant', kind: 'misc', icon: '📍', name: 'Power Plant', location: 'Route 10', x: 77, y: 22, desc: 'Zapdos & Electric Spawns' },
+    { id: 'misc-ceruleancave', kind: 'misc', icon: '📍', name: 'Cerulean Cave', location: 'Cerulean City', x: 54, y: 12, desc: 'Mewtwo & Post-Game Dungeon' },
+    { id: 'misc-seafoam', kind: 'misc', icon: '📍', name: 'Seafoam Islands', location: 'Route 20', x: 28, y: 95, desc: 'Articuno & Ice Spawns' },
     // NPCs
-    { id: 'npc-oak', kind: 'npc', icon: '💬', name: 'Professor Oak', location: "Pallet Town (Oak's Lab)", x: 24, y: 80, desc: 'Gives Starter Pokémon & Pokédex' },
-    { id: 'npc-gramps', kind: 'npc', icon: '💬', name: 'Rescued Gramps (Mr. Fuji)', location: 'Lavender Town', x: 83, y: 48, desc: 'Gives Key Stone (Mega Ring) after rescue' },
-    { id: 'npc-bill', kind: 'npc', icon: '💬', name: 'Bill (Sea Cottage)', location: 'Route 25', x: 74, y: 15, desc: 'S.S. Anne Ticket & Eevee Fan' },
-    { id: 'npc-movedeleter', kind: 'npc', icon: '💬', name: 'Move Deleter & Reminder', location: 'Fuchsia City', x: 60, y: 79, desc: 'Relearn & delete moves' },
+    { id: 'npc-oak', kind: 'npc', icon: '💬', name: 'Professor Oak', location: "Pallet Town (Oak's Lab)", x: 15, y: 66, desc: 'Gives Starter Pokémon & Pokédex' },
+    { id: 'npc-gramps', kind: 'npc', icon: '💬', name: 'Rescued Gramps (Mr. Fuji)', location: 'Lavender Town', x: 77, y: 35, desc: 'Gives Key Stone (Mega Ring) after rescue' },
+    { id: 'npc-bill', kind: 'npc', icon: '💬', name: 'Bill (Sea Cottage)', location: 'Route 25', x: 69, y: 4, desc: 'S.S. Anne Ticket & Eevee Fan' },
+    { id: 'npc-movedeleter', kind: 'npc', icon: '💬', name: 'Move Deleter & Reminder', location: 'Fuchsia City', x: 43, y: 80, desc: 'Relearn & delete moves' },
     // TMs & HMs
-    { id: 'tm-hm01', kind: 'tm', icon: '💿', name: 'HM01 (Cut)', location: 'S.S. Anne Captain', x: 68, y: 67, desc: 'Cut trees' },
-    { id: 'tm-hm02', kind: 'tm', icon: '💿', name: 'HM02 (Fly)', location: 'Route 16 House', x: 36, y: 46, desc: 'Fast travel' },
-    { id: 'tm-hm03', kind: 'tm', icon: '💿', name: 'HM03 (Surf)', location: 'Safari Zone Secret House', x: 54, y: 72, desc: 'Surf on water' },
-    { id: 'tm-tm26', kind: 'tm', icon: '💿', name: 'TM26 (Earthquake)', location: 'Silph Co. / Viridian Gym', x: 61, y: 49, desc: '100 Power Ground TM' }
+    { id: 'tm-hm01', kind: 'tm', icon: '💿', name: 'HM01 (Cut)', location: 'S.S. Anne Captain', x: 57.5, y: 59, desc: 'Cut trees' },
+    { id: 'tm-hm02', kind: 'tm', icon: '💿', name: 'HM02 (Fly)', location: 'Route 16 House', x: 30, y: 34, desc: 'Fast travel' },
+    { id: 'tm-hm03', kind: 'tm', icon: '💿', name: 'HM03 (Surf)', location: 'Safari Zone Secret House', x: 41, y: 75, desc: 'Surf on water' },
+    { id: 'tm-tm26', kind: 'tm', icon: '💿', name: 'TM26 (Earthquake)', location: 'Silph Co. / Viridian Gym', x: 56, y: 37, desc: '100 Power Ground TM' }
   ];
 
   function getActiveWmapFilters() {
@@ -2330,7 +2331,7 @@
     if (!surf) return;
 
     surf.innerHTML = '';
-    for (let x = 0; x < 2; x++) {
+    for (let x = 0; x < 4; x++) {
       for (let y = 0; y < 4; y++) {
         const tile = document.createElement('img');
         tile.className = 'wmap-tile';
@@ -2370,8 +2371,8 @@
       (state.marts || []).forEach((m, i) => {
         if (!matchesQ(m.name, m.location)) return;
         const coords = [
-          [24, 61], [23, 30], [63, 25], [63, 62], [86, 44],
-          [47, 45], [56, 77], [65, 45], [23, 91], [13, 14], [49, 44]
+          [16.5, 49], [15.5, 19], [57.5, 16.5], [58, 54], [77, 36],
+          [40, 33], [40, 79], [58.5, 36], [15.5, 96], [3, 10], [41, 33]
         ][i % 11];
         const pin = document.createElement('button');
         const isAct = selectedMapPin?.kind === 'mart' && selectedMapPin.id === m.id;
@@ -2697,7 +2698,7 @@
       applyWorldMapTransform();
     });
     document.getElementById('btnMapZoomReset').addEventListener('click', () => {
-      mapPan = { x: -40, y: -20, scale: 1 };
+      mapPan = { x: 0, y: 0, scale: 0.72 };
       applyWorldMapTransform();
     });
 

@@ -108,7 +108,7 @@ window.FIRERED_TRAINERS = [
     title: "Pewter City Gym Leader",
     location: "Pewter City Gym",
     category: "Gym Leaders",
-    x: 22, y: 31,
+    x: 13, y: 18,
     party: [
       { num: 74, level: 12, heldItem: "None", shiny: false, moves: ["Tackle", "Defense Curl", "Rock Tomb"] },
       { num: 95, level: 14, heldItem: "Oran Berry", shiny: false, moves: ["Tackle", "Bind", "Rock Tomb", "Sand Tomb"] }
@@ -120,7 +120,7 @@ window.FIRERED_TRAINERS = [
     title: "Cerulean City Gym Leader",
     location: "Cerulean City Gym",
     category: "Gym Leaders",
-    x: 64, y: 26,
+    x: 58.5, y: 16,
     party: [
       { num: 120, level: 18, heldItem: "None", shiny: false, moves: ["Tackle", "Harden", "Water Pulse", "Rapid Spin"] },
       { num: 121, level: 21, heldItem: "Sitrus Berry", shiny: false, moves: ["Water Pulse", "Swift", "Recover", "Psybeam"] }
@@ -132,7 +132,7 @@ window.FIRERED_TRAINERS = [
     title: "Vermilion City Gym Leader",
     location: "Vermilion City Gym",
     category: "Gym Leaders",
-    x: 64, y: 63,
+    x: 56, y: 55,
     party: [
       { num: 100, level: 21, heldItem: "None", shiny: false, moves: ["Sonic Boom", "Shock Wave", "Self-Destruct"] },
       { num: 25, level: 18, heldItem: "None", shiny: false, moves: ["Quick Attack", "Shock Wave", "Thunder Wave"] },
@@ -145,7 +145,7 @@ window.FIRERED_TRAINERS = [
     title: "Celadon City Gym Leader",
     location: "Celadon City Gym",
     category: "Gym Leaders",
-    x: 47, y: 46,
+    x: 40, y: 37,
     party: [
       { num: 71, level: 29, heldItem: "None", shiny: false, moves: ["Giga Drain", "Acid", "Sleep Powder"] },
       { num: 114, level: 24, heldItem: "None", shiny: false, moves: ["Giga Drain", "Ingrain", "Poison Powder"] },
@@ -158,7 +158,7 @@ window.FIRERED_TRAINERS = [
     title: "Fuchsia City Gym Leader",
     location: "Fuchsia City Gym",
     category: "Gym Leaders",
-    x: 56, y: 79,
+    x: 40, y: 81,
     party: [
       { num: 109, level: 37, heldItem: "None", shiny: false, moves: ["Sludge", "Smokescreen", "Self-Destruct"] },
       { num: 89, level: 39, heldItem: "None", shiny: false, moves: ["Sludge", "Minimize", "Acid Armor"] },
@@ -172,7 +172,7 @@ window.FIRERED_TRAINERS = [
     title: "Saffron City Gym Leader",
     location: "Saffron City Gym",
     category: "Gym Leaders",
-    x: 64, y: 46,
+    x: 59, y: 34,
     party: [
       { num: 64, level: 38, heldItem: "None", shiny: false, moves: ["Psybeam", "Calm Mind", "Recover"] },
       { num: 122, level: 37, heldItem: "None", shiny: false, moves: ["Psychic", "Barrier", "Light Screen"] },
@@ -186,7 +186,7 @@ window.FIRERED_TRAINERS = [
     title: "Cinnabar Island Gym Leader",
     location: "Cinnabar Island Gym",
     category: "Gym Leaders",
-    x: 22, y: 92,
+    x: 15, y: 95,
     party: [
       { num: 58, level: 42, heldItem: "None", shiny: false, moves: ["Fire Blast", "Bite", "Take Down"] },
       { num: 77, level: 40, heldItem: "None", shiny: false, moves: ["Fire Blast", "Stomp", "Bounce"] },
@@ -200,7 +200,7 @@ window.FIRERED_TRAINERS = [
     title: "Viridian City Gym Leader",
     location: "Viridian City Gym",
     category: "Gym Leaders",
-    x: 22, y: 63,
+    x: 16, y: 47,
     party: [
       { num: 111, level: 45, heldItem: "None", shiny: false, moves: ["Earthquake", "Rock Blast", "Take Down"] },
       { num: 51, level: 42, heldItem: "None", shiny: false, moves: ["Earthquake", "Slash", "Sand Tomb"] },
@@ -215,7 +215,7 @@ window.FIRERED_TRAINERS = [
     title: "Elite Four Member #1",
     location: "Indigo Plateau",
     category: "Elite Four",
-    x: 11, y: 18,
+    x: 3, y: 9,
     party: [
       { num: 87, level: 84, ability: "Ice Body", heldItem: "Assault Vest", shiny: false, moves: ["Ice Beam", "Surf", "Fake Out", "Icy Wind"] },
       { num: 91, level: 84, ability: "Skill Link", heldItem: "Focus Sash", shiny: false, moves: ["Shell Smash", "Icicle Spear", "Rock Blast", "Liquidation"] },
@@ -230,7 +230,7 @@ window.FIRERED_TRAINERS = [
     title: "Elite Four Member #2",
     location: "Indigo Plateau",
     category: "Elite Four",
-    x: 13, y: 16,
+    x: 3, y: 8,
     party: [
       { num: 95, level: 84, ability: "Sturdy", heldItem: "Focus Sash", shiny: false, moves: ["Stealth Rock", "Earthquake", "Rock Blast", "Explosion"] },
       { num: 107, level: 84, ability: "Iron Fist", heldItem: "Assault Vest", shiny: false, moves: ["Drain Punch", "Ice Punch", "Thunder Punch", "Mach Punch"] },
@@ -245,7 +245,7 @@ window.FIRERED_TRAINERS = [
     title: "Elite Four Member #3",
     location: "Indigo Plateau",
     category: "Elite Four",
-    x: 15, y: 18,
+    x: 3, y: 7,
     party: [
       { num: 94, level: 84, ability: "Shadow Tag", heldItem: "Gengarite", shiny: false, moves: ["Shadow Ball", "Sludge Wave", "Focus Blast", "Nasty Plot"] },
       { num: 42, level: 84, ability: "Infiltrator", heldItem: "Choice Band", shiny: false, moves: ["Brave Bird", "Cross Poison", "U-turn", "Crunch"] },
@@ -260,7 +260,7 @@ window.FIRERED_TRAINERS = [
     title: "Elite Four Member #4",
     location: "Indigo Plateau",
     category: "Elite Four",
-    x: 11, y: 15,
+    x: 3, y: 6,
     party: [
       { num: 130, level: 84, ability: "Intimidate", heldItem: "Life Orb", shiny: false, moves: ["Waterfall", "Dragon Dance", "Bounce", "Crunch"] },
       { num: 445, level: 84, ability: "Rough Skin", heldItem: "Focus Sash", shiny: false, moves: ["Earthquake", "Scale Shot", "Fire Fang", "Swords Dance"] },
@@ -275,7 +275,7 @@ window.FIRERED_TRAINERS = [
     title: "Pokémon League Champion",
     location: "Indigo Plateau",
     category: "Elite Four",
-    x: 13, y: 13,
+    x: 3, y: 4,
     party: [
       { num: 18, level: 85, ability: "No Guard", heldItem: "Pidgeotite", shiny: false, moves: ["Hurricane", "Heat Wave", "U-turn", "Roost"] },
       { num: 65, level: 85, ability: "Magic Guard", heldItem: "Focus Sash", shiny: false, moves: ["Psychic", "Focus Blast", "Shadow Ball", "Dazzling Gleam"] },
@@ -291,7 +291,7 @@ window.FIRERED_TRAINERS = [
     title: "First Rival Battle",
     location: "Pallet Town (Oak's Lab)",
     category: "Rivals & Bosses",
-    x: 22, y: 81,
+    x: 15, y: 67,
     party: [
       { num: 4, level: 5, ability: "Blaze", heldItem: "None", shiny: false, moves: ["Scratch", "Growl"] }
     ]
@@ -302,7 +302,7 @@ window.FIRERED_TRAINERS = [
     title: "Early Rival Encounter",
     location: "Route 22",
     category: "Rivals & Bosses",
-    x: 14, y: 63,
+    x: 8, y: 49,
     party: [
       { num: 396, level: 9, ability: "Keen Eye", heldItem: "None", shiny: false, moves: ["Tackle", "Quick Attack", "Wing Attack"] },
       { num: 4, level: 9, ability: "Blaze", heldItem: "Oran Berry", shiny: false, moves: ["Scratch", "Growl", "Ember"] }
@@ -314,7 +314,7 @@ window.FIRERED_TRAINERS = [
     title: "Nugget Bridge Rival",
     location: "Cerulean City (North)",
     category: "Rivals & Bosses",
-    x: 64, y: 21,
+    x: 56, y: 8,
     party: [
       { num: 397, level: 21, ability: "Intimidate", heldItem: "None", shiny: false, moves: ["Wing Attack", "Quick Attack", "Double Team"] },
       { num: 63, level: 20, ability: "Magic Guard", heldItem: "None", shiny: false, moves: ["Psybeam", "Hidden Power", "Shock Wave"] },
@@ -327,7 +327,7 @@ window.FIRERED_TRAINERS = [
     title: "Vermilion Harbor Rival",
     location: "Vermilion City (S.S. Anne)",
     category: "Rivals & Bosses",
-    x: 66, y: 66,
+    x: 57, y: 59,
     party: [
       { num: 397, level: 27, ability: "Intimidate", heldItem: "None", shiny: false, moves: ["Aerial Ace", "Take Down", "Quick Attack"] },
       { num: 64, level: 27, ability: "Magic Guard", heldItem: "Focus Sash", shiny: false, moves: ["Psybeam", "Shock Wave", "Recover"] },
@@ -340,7 +340,7 @@ window.FIRERED_TRAINERS = [
     title: "Lavender Town Rival",
     location: "Lavender Town (Pokémon Tower)",
     category: "Rivals & Bosses",
-    x: 84, y: 44,
+    x: 78.5, y: 33,
     party: [
       { num: 398, level: 37, ability: "Intimidate", heldItem: "None", shiny: false, moves: ["Brave Bird", "Close Combat", "Quick Attack"] },
       { num: 130, level: 37, ability: "Intimidate", heldItem: "Wacan Berry", shiny: false, moves: ["Waterfall", "Crunch", "Dragon Dance"] },
@@ -354,7 +354,7 @@ window.FIRERED_TRAINERS = [
     title: "Saffron City Rival",
     location: "Saffron City (Silph Co.)",
     category: "Rivals & Bosses",
-    x: 63, y: 44,
+    x: 57, y: 36,
     party: [
       { num: 398, level: 53, ability: "Reckless", heldItem: "Choice Scarf", shiny: false, moves: ["Brave Bird", "Double-Edge", "Close Combat", "U-turn"] },
       { num: 130, level: 53, ability: "Intimidate", heldItem: "Lum Berry", shiny: false, moves: ["Waterfall", "Crunch", "Earthquake", "Dragon Dance"] },
@@ -368,7 +368,7 @@ window.FIRERED_TRAINERS = [
     title: "Pre-Victory Road Rival",
     location: "Route 22",
     category: "Rivals & Bosses",
-    x: 12, y: 61,
+    x: 6, y: 49,
     party: [
       { num: 398, level: 68, ability: "Reckless", heldItem: "Choice Scarf", shiny: false, moves: ["Brave Bird", "Double-Edge", "Close Combat", "U-turn"] },
       { num: 130, level: 68, ability: "Moxie", heldItem: "Mystic Water", shiny: false, moves: ["Waterfall", "Crunch", "Earthquake", "Dragon Dance"] },
@@ -382,7 +382,7 @@ window.FIRERED_TRAINERS = [
     title: "Viridian Forest Trainer",
     location: "Viridian Forest",
     category: "Route Trainers",
-    x: 22, y: 44,
+    x: 14, y: 31,
     party: [
       { num: 736, level: 9, ability: "Swarm", heldItem: "None", shiny: false, moves: ["Bug Bite", "String Shot", "Mud-Slap"] },
       { num: 540, level: 9, ability: "Swarm", heldItem: "None", shiny: false, moves: ["Bug Bite", "Razor Leaf", "String Shot"] }
@@ -394,7 +394,7 @@ window.FIRERED_TRAINERS = [
     title: "Route 3 Trainer",
     location: "Route 3",
     category: "Route Trainers",
-    x: 34, y: 31,
+    x: 23, y: 19,
     party: [
       { num: 39, level: 11, ability: "Cute Charm", heldItem: "Oran Berry", shiny: false, moves: ["Disarming Voice", "Pound", "Sing"] },
       { num: 926, level: 12, ability: "Own Tempo", heldItem: "None", shiny: false, moves: ["Bite", "Play Rough", "Covet"] }
@@ -406,7 +406,7 @@ window.FIRERED_TRAINERS = [
     title: "Radical Red Rival",
     location: "Viridian Forest",
     category: "Rivals & Bosses",
-    x: 24, y: 41,
+    x: 14.5, y: 29,
     party: [
       { num: 252, level: 11, ability: "Overgrow", heldItem: "Oran Berry", shiny: false, moves: ["Leafage", "Quick Attack", "Mega Drain"] },
       { num: 276, level: 10, ability: "Guts", heldItem: "None", shiny: false, moves: ["Wing Attack", "Quick Attack", "Focus Energy"] }
@@ -418,7 +418,7 @@ window.FIRERED_TRAINERS = [
     title: "Johto Gym Leader (Mini-Boss)",
     location: "Pewter City",
     category: "Johto & Mini-Bosses",
-    x: 20, y: 29,
+    x: 14, y: 15.5,
     party: [
       { num: 821, level: 13, ability: "Keen Eye", heldItem: "None", shiny: false, moves: ["Pluck", "Hone Claws", "Power Trip"] },
       { num: 714, level: 14, ability: "Infiltrator", heldItem: "Oran Berry", shiny: false, moves: ["Air Cutter", "Dragon Breath", "Roost"] }
@@ -430,7 +430,7 @@ window.FIRERED_TRAINERS = [
     title: "Team Rocket Executive",
     location: "Mt. Moon",
     category: "Team Rocket",
-    x: 45, y: 26,
+    x: 31, y: 16,
     party: [
       { num: 228, level: 15, ability: "Flash Fire", heldItem: "None", shiny: false, moves: ["Bite", "Incinerate", "Smog"] },
       { num: 436, level: 16, ability: "Levitate", heldItem: "Oran Berry", shiny: false, moves: ["Psybeam", "Gyro Ball", "Confuse Ray"] }
@@ -442,7 +442,7 @@ window.FIRERED_TRAINERS = [
     title: "Johto Gym Leader (Mini-Boss)",
     location: "Route 4",
     category: "Johto & Mini-Bosses",
-    x: 54, y: 28,
+    x: 42, y: 15,
     party: [
       { num: 751, level: 19, ability: "Water Bubble", heldItem: "None", shiny: false, moves: ["Bubble Beam", "Bug Bite", "Bite"] },
       { num: 212, level: 21, ability: "Technician", heldItem: "Sitrus Berry", shiny: false, moves: ["Bullet Punch", "Bug Bite", "Aerial Ace"] }
@@ -454,7 +454,7 @@ window.FIRERED_TRAINERS = [
     title: "Route 24 Boss",
     location: "Route 24",
     category: "Team Rocket",
-    x: 66, y: 17,
+    x: 56, y: 6,
     party: [
       { num: 19, level: 20, ability: "Guts", heldItem: "Flame Orb", shiny: false, moves: ["Facade", "Crunch", "Quick Attack"] },
       { num: 42, level: 21, ability: "Infiltrator", heldItem: "None", shiny: false, moves: ["Wing Attack", "Poison Fang", "Bite"] }
@@ -466,7 +466,7 @@ window.FIRERED_TRAINERS = [
     title: "Johto Gym Leader (Mini-Boss)",
     location: "Route 11",
     category: "Johto & Mini-Bosses",
-    x: 74, y: 63,
+    x: 67, y: 54,
     party: [
       { num: 241, level: 28, ability: "Thick Fat", heldItem: "Lum Berry", shiny: false, moves: ["Body Slam", "Play Rough", "Milk Drink", "Stomping Tantrum"] },
       { num: 572, level: 27, ability: "Skill Link", heldItem: "Loaded Dice", shiny: false, moves: ["Tail Slap", "Bullet Seed", "Rock Blast"] }
@@ -478,7 +478,7 @@ window.FIRERED_TRAINERS = [
     title: "Team Rocket Boss",
     location: "Celadon City",
     category: "Team Rocket",
-    x: 45, y: 48,
+    x: 42, y: 36,
     party: [
       { num: 34, level: 35, ability: "Sheer Force", heldItem: "Life Orb", shiny: false, moves: ["Earth Power", "Sludge Bomb", "Ice Beam"] },
       { num: 115, level: 36, ability: "Parental Bond", heldItem: "Kangaskhanite", shiny: false, moves: ["Fake Out", "Return", "Crunch", "Power-Up Punch"] },
@@ -491,7 +491,7 @@ window.FIRERED_TRAINERS = [
     title: "Johto Gym Leader (Mini-Boss)",
     location: "Lavender Town",
     category: "Johto & Mini-Bosses",
-    x: 85, y: 46,
+    x: 78, y: 34,
     party: [
       { num: 94, level: 38, ability: "Cursed Body", heldItem: "Focus Sash", shiny: false, moves: ["Shadow Ball", "Sludge Bomb", "Dazzling Gleam"] },
       { num: 778, level: 38, ability: "Disguise", heldItem: "Red Card", shiny: false, moves: ["Play Rough", "Shadow Claw", "Swords Dance"] },
@@ -504,7 +504,7 @@ window.FIRERED_TRAINERS = [
     title: "Johto Gym Leader",
     location: "Saffron City",
     category: "Johto & Mini-Bosses",
-    x: 66, y: 45,
+    x: 58, y: 34,
     party: [
       { num: 62, level: 42, ability: "Swift Swim", heldItem: "Sitrus Berry", shiny: false, moves: ["Drain Punch", "Liquidation", "Belly Drum"] },
       { num: 448, level: 44, ability: "Adaptability", heldItem: "Lucarionite", shiny: false, moves: ["Close Combat", "Bullet Punch", "Extreme Speed"] }
@@ -516,7 +516,7 @@ window.FIRERED_TRAINERS = [
     title: "Team Rocket Boss",
     location: "Saffron City",
     category: "Team Rocket",
-    x: 62, y: 47,
+    x: 56, y: 36,
     party: [
       { num: 450, level: 55, ability: "Sand Stream", heldItem: "Smooth Rock", shiny: false, moves: ["Earthquake", "Stone Edge", "Slack Off"] },
       { num: 530, level: 56, ability: "Sand Rush", heldItem: "Life Orb", shiny: false, moves: ["Earthquake", "Iron Head", "Rock Slide", "Swords Dance"] },
@@ -529,7 +529,7 @@ window.FIRERED_TRAINERS = [
     title: "Team Rocket Admin",
     location: "Cerulean Cave",
     category: "Team Rocket",
-    x: 59, y: 20,
+    x: 54, y: 12,
     party: [
       { num: 858, level: 74, ability: "Magic Bounce", heldItem: "Leftovers", shiny: false, moves: ["Psychic", "Dazzling Gleam", "Mystical Fire"] },
       { num: 303, level: 75, ability: "Huge Power", heldItem: "Mawilite", shiny: false, moves: ["Play Rough", "Sucker Punch", "Iron Head", "Swords Dance"] }
@@ -541,7 +541,7 @@ window.FIRERED_TRAINERS = [
     title: "Johto Gym Leader",
     location: "Victory Road Gate",
     category: "Johto & Mini-Bosses",
-    x: 11, y: 31,
+    x: 3, y: 22,
     party: [
       { num: 149, level: 78, ability: "Multiscale", heldItem: "Weakness Policy", shiny: false, moves: ["Dragon Dance", "Outrage", "Extreme Speed", "Dual Wingbeat"] },
       { num: 884, level: 78, ability: "Stalwart", heldItem: "Assault Vest", shiny: false, moves: ["Draco Meteor", "Flash Cannon", "Thunderbolt"] }
@@ -697,12 +697,12 @@ window.FIRERED_MARTS = [
 ];
 
 window.FIRERED_MAP_ITEMS = [
-  { id: "item-viridian-potion", itemName: "Potion", location: "Viridian City", x: 22, y: 60, qty: 1, hidden: false },
-  { id: "item-forest-antidote", itemName: "Antidote", location: "Viridian Forest", x: 20, y: 42, qty: 1, hidden: false },
-  { id: "item-mtmoon-moonstone", itemName: "Moon Stone", location: "Mt. Moon", x: 45, y: 24, qty: 1, hidden: false },
-  { id: "item-cerulean-rarecandy", itemName: "Rare Candy", location: "Cerulean City", x: 66, y: 24, qty: 1, hidden: true },
-  { id: "item-celadon-leftovers", itemName: "Leftovers", location: "Route 16", x: 39, y: 48, qty: 1, hidden: true },
-  { id: "item-silph-masterball", itemName: "Master Ball", location: "Saffron City (Silph Co.)", x: 66, y: 44, qty: 1, hidden: false },
-  { id: "item-powerplant-raichunite", itemName: "Raichunite X", location: "Power Plant", x: 86, y: 25, qty: 1, hidden: false },
-  { id: "item-ceruleancave-mewtwonite", itemName: "Mewtwonite X", location: "Cerulean Cave", x: 59, y: 18, qty: 1, hidden: false }
+  { id: "item-viridian-potion", itemName: "Potion", location: "Viridian City", x: 13.5, y: 48, qty: 1, hidden: false },
+  { id: "item-forest-antidote", itemName: "Antidote", location: "Viridian Forest", x: 13, y: 32, qty: 1, hidden: false },
+  { id: "item-mtmoon-moonstone", itemName: "Moon Stone", location: "Mt. Moon", x: 32, y: 15, qty: 1, hidden: false },
+  { id: "item-cerulean-rarecandy", itemName: "Rare Candy", location: "Cerulean City", x: 58, y: 14, qty: 1, hidden: true },
+  { id: "item-celadon-leftovers", itemName: "Leftovers", location: "Route 16", x: 32, y: 34, qty: 1, hidden: true },
+  { id: "item-silph-masterball", itemName: "Master Ball", location: "Saffron City (Silph Co.)", x: 57, y: 37, qty: 1, hidden: false },
+  { id: "item-powerplant-raichunite", itemName: "Raichunite X", location: "Power Plant", x: 77, y: 22, qty: 1, hidden: false },
+  { id: "item-ceruleancave-mewtwonite", itemName: "Mewtwonite X", location: "Cerulean Cave", x: 54, y: 13, qty: 1, hidden: false }
 ];
