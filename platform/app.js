@@ -3061,4 +3061,6 @@
   initPickerModal();
   renderAll();
   initCollab();
+
+  window.getRadicalRedState = () => state;
 })();

@@ -44,6 +44,14 @@
     <!-- Summary Bar + Tabs -->
     <nav class="nav-bar">
       <div class="tabs" role="tablist">
+        <button class="tab-btn" data-tab="playonline" role="tab">
+          <span class="tab-icon">🎮</span> Play Online
+          <span class="badge" id="tabBadgeOnline">LIVE</span>
+        </button>
+        <button class="tab-btn" data-tab="players" role="tab">
+          <span class="tab-icon">👥</span> Players Portal
+          <span class="badge" id="tabBadgePlayers">0</span>
+        </button>
         <button class="tab-btn active" data-tab="starters" role="tab">
           <span class="tab-icon">🎒</span> Starters
           <span class="badge" id="tabBadgeStarters">3</span>
@@ -89,6 +97,98 @@
 
     <!-- Main Content -->
     <main class="main-content">
+
+      <!-- TAB: PLAY ONLINE (LIVE MULTIPLAYER ADVENTURE) -->
+      <section id="tab-playonline" class="tab-panel">
+        <div id="mmoSetupCard" class="card" style="max-width:720px;margin:0 auto;">
+          <h2>🎮 Join Radical Red Online Adventure</h2>
+          <p class="muted">Play together live on the Kanto map, catch wild &amp; shiny Pokémon from your config, and battle friends in real time!</p>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;">
+            <div class="form-group">
+              <label for="mmoPlayerName">In-Game Trainer Name</label>
+              <input id="mmoPlayerName" type="text" maxlength="20" placeholder="e.g. Red / Ash / Sree" />
+            </div>
+            <div class="form-group">
+              <label>Choose Character</label>
+              <div style="display:flex;gap:10px;">
+                <button id="btnAvatarRed" class="btn btn-primary" style="flex:1;justify-content:center;">
+                  <img src="https://play.pokemonshowdown.com/sprites/trainers/red-gen3.png" style="width:28px;height:28px;object-fit:contain;" alt="Red" /> Red (Boy)
+                </button>
+                <button id="btnAvatarGreen" class="btn btn-secondary" style="flex:1;justify-content:center;">
+                  <img src="https://play.pokemonshowdown.com/sprites/trainers/leaf-gen3.png" style="width:28px;height:28px;object-fit:contain;" alt="Green" /> Green (Girl)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Choose Your Starting Partner (from your configured Starters)</label>
+            <div id="mmoStarterChoices" class="dex-grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));"></div>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;margin-top:14px;">
+            <button id="btnMmoJoin" class="btn btn-primary" style="padding:10px 22px;font-size:0.95rem;">🚀 Enter Kanto Online</button>
+          </div>
+        </div>
+
+        <div id="mmoGameArea" class="mmo-layout hidden">
+          <div class="worldmap-stage-card">
+            <div class="worldmap-toolbar">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <strong id="mmoCurrentZoneLabel">📍 Pallet Town</strong>
+                <span class="muted" id="mmoCoordsLabel">(15%, 67%)</span>
+              </div>
+              <div class="toolbar-btns">
+                <button id="btnMmoSearchGrass" class="btn btn-sm btn-primary">🌿 Search Grass</button>
+                <button id="btnMmoHealParty" class="btn btn-sm btn-secondary">🏥 Heal Party</button>
+                <button id="btnMmoLeave" class="btn btn-sm btn-danger-ghost">Leave World</button>
+              </div>
+            </div>
+
+            <div id="mmoMapViewport" class="worldmap-viewport" tabindex="0">
+              <div id="mmoMapSurface" class="worldmap-surface"></div>
+            </div>
+
+            <div class="mmo-controls-bar">
+              <div class="mmo-dpad">
+                <button class="dpad-btn" data-dir="up">▲</button>
+                <div style="display:flex;gap:4px;">
+                  <button class="dpad-btn" data-dir="left">◀</button>
+                  <button class="dpad-btn" data-dir="down">▼</button>
+                  <button class="dpad-btn" data-dir="right">▶</button>
+                </div>
+              </div>
+              <div class="muted" style="font-size:0.78rem;">Use <strong>WASD / Arrow Keys</strong> or D-Pad to walk around Kanto &amp; travel with friends. Click any player to battle!</div>
+            </div>
+          </div>
+
+          <aside class="zone-editor" style="display:flex;flex-direction:column;gap:14px;">
+            <div>
+              <h3 style="margin:0 0 8px;">🎒 My Party (<span id="mmoPartyCount">0</span>/6)</h3>
+              <div id="mmoMyPartyList" class="encounters-list"></div>
+            </div>
+            <div style="border-top:1px solid var(--border);padding-top:12px;">
+              <h3 style="margin:0 0 8px;">🌐 Players Nearby (<span id="mmoNearbyCount">0</span>)</h3>
+              <div id="mmoNearbyList" class="encounters-list"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB: PLAYERS PORTAL -->
+      <section id="tab-players" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h2>👥 Live Players Portal</h2>
+            <p>See everyone currently adventuring in Kanto, their character (<strong>Red</strong> or <strong>Green</strong>), trainer name, and the 6 Pokémon they carry.</p>
+          </div>
+          <div class="panel-actions">
+            <button id="btnRefreshPlayers" class="btn btn-secondary">↻ Refresh</button>
+          </div>
+        </div>
+        <div id="playersPortalGrid" class="starters-grid" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr));"></div>
+      </section>
 
       <!-- TAB 1: STARTERS -->
       <section id="tab-starters" class="tab-panel active">
@@ -730,6 +830,20 @@
     </div>
   </div>
 
+  <!-- Wild Encounter / Catch Modal & PvP Battle Modal -->
+  <div id="mmoBattleModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-md">
+      <div class="modal-header">
+        <div>
+          <h3 id="mmoBattleTitle">⚔️ Battle!</h3>
+          <p id="mmoBattleSubtitle" class="muted">Choose your move</p>
+        </div>
+        <button id="btnCloseMmoBattle" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="mmoBattleBody" class="collab-body"></div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden"></div>
 
@@ -740,5 +854,6 @@
   <script src="data/firered_moves.js?v=rr11"></script>
   <script src="data/firered_megas.js?v=rr11"></script>
   <script src="app.js?v=rr11"></script>
+  <script src="mmo.js?v=rr12"></script>
 </body>
 </html>
