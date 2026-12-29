@@ -81,7 +81,10 @@
   // Picker modal state
   let pickerMode = null; // { type: 'starter', index: number } | { type: 'add-starter' } | { type: 'zone', zoneId: string }
 
-  function buildDefaultState() {
+  function buildDefaultState(skipPreset = false) {
+    if (!skipPreset && window.PRESET_STATE) {
+      return normalizeAndHydrateState(JSON.parse(JSON.stringify(window.PRESET_STATE)));
+    }
     return {
       starters: JSON.parse(JSON.stringify(DEFAULT_REGIONAL_STARTERS.kanto)),
       regionalStarters: JSON.parse(JSON.stringify(DEFAULT_REGIONAL_STARTERS)),
@@ -132,7 +135,7 @@
   }
 
   function normalizeAndHydrateState(parsed) {
-    const def = buildDefaultState();
+    const def = buildDefaultState(true);
     if (!parsed || typeof parsed !== 'object') return def;
 
     const defaultLocMap = new Map((window.FIRERED_LOCATIONS || []).map(l => [l.id, l]));
