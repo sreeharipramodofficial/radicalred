@@ -55,6 +55,18 @@
     });
   })();
 
+  const DEFAULT_REGIONAL_STARTERS = {
+    kanto:  [{ num: 1, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 4, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 7, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }],
+    johto:  [{ num: 152, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 155, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 158, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }],
+    hoenn:  [{ num: 252, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 255, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 258, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }],
+    sinnoh: [{ num: 387, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 390, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 393, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }],
+    unova:  [{ num: 495, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 498, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 501, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }],
+    kalos:  [{ num: 650, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 653, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 656, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }],
+    alola:  [{ num: 722, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 725, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 728, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }],
+    galar:  [{ num: 810, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 813, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 816, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }],
+    paldea: [{ num: 906, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 909, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 912, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }]
+  };
+
   // App State
   let state = loadState();
   let selectedZoneId = state.zones[0]?.id || 'route-1';
@@ -68,18 +80,6 @@
 
   // Picker modal state
   let pickerMode = null; // { type: 'starter', index: number } | { type: 'add-starter' } | { type: 'zone', zoneId: string }
-
-  const DEFAULT_REGIONAL_STARTERS = {
-    kanto:  [{ num: 1, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 4, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 7, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }],
-    johto:  [{ num: 152, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 155, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 158, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }],
-    hoenn:  [{ num: 252, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 255, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 258, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }],
-    sinnoh: [{ num: 387, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 390, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 393, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }],
-    unova:  [{ num: 495, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 498, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 501, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }],
-    kalos:  [{ num: 650, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 653, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 656, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }],
-    alola:  [{ num: 722, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 725, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 728, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }],
-    galar:  [{ num: 810, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 813, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 816, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }],
-    paldea: [{ num: 906, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 909, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }, { num: 912, level: 5, shinyPreview: false, genderMode: '87.5-12.5', malePercent: 87.5 }]
-  };
 
   function buildDefaultState() {
     return {
